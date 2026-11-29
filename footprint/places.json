@@ -447,8 +447,8 @@
       {
         "src": "/footprint/photos/cn-330100/004.jpg",
         "previewSrc": "/footprint/photos/previews/cn-330100/004.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "三潭印月。",
+        "zhCaption": "三潭印月。"
       },
       {
         "src": "/footprint/photos/cn-330100/005.jpg",
@@ -459,20 +459,26 @@
       {
         "src": "/footprint/photos/cn-330100/006.jpg",
         "previewSrc": "/footprint/photos/previews/cn-330100/006.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "跨年时于南屏晚钟净慈寺祈福。",
+        "zhCaption": "跨年时于南屏晚钟净慈寺祈福。"
       },
       {
         "src": "/footprint/photos/cn-330100/007.jpg",
         "previewSrc": "/footprint/photos/previews/cn-330100/007.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "2024年最后一天长桥公园的夜景。",
+        "zhCaption": "2024年最后一天长桥公园的夜景。"
       },
       {
         "src": "/footprint/photos/cn-330100/008.jpg",
         "previewSrc": "/footprint/photos/previews/cn-330100/008.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "宿舍楼下的秋天。",
+        "zhCaption": "宿舍楼下的秋天。"
+      },
+      {
+        "src": "/footprint/photos/cn-330100/009.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-330100/009.jpg",
+        "caption": "每年年末嘉里中心的圣诞树。",
+        "zhCaption": "每年年末嘉里中心的圣诞树。"
       }
     ]
   },
@@ -775,32 +781,38 @@
       {
         "src": "/footprint/photos/cn-350100/001.jpg",
         "previewSrc": "/footprint/photos/previews/cn-350100/001.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "百日誓师。",
+        "zhCaption": "百日誓师。"
       },
       {
         "src": "/footprint/photos/cn-350100/002.jpg",
         "previewSrc": "/footprint/photos/previews/cn-350100/002.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "百日誓师。",
+        "zhCaption": "百日誓师。"
       },
       {
         "src": "/footprint/photos/cn-350100/003.jpg",
         "previewSrc": "/footprint/photos/previews/cn-350100/003.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "鼓一小的操场。",
+        "zhCaption": "鼓一小的操场。"
       },
       {
         "src": "/footprint/photos/cn-350100/004.jpg",
         "previewSrc": "/footprint/photos/previews/cn-350100/004.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "平潭的海上风车。",
+        "zhCaption": "平潭的海上风车。"
       },
       {
         "src": "/footprint/photos/cn-350100/005.jpg",
         "previewSrc": "/footprint/photos/previews/cn-350100/005.jpg",
         "caption": "",
         "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-350100/006.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-350100/006.jpg",
+        "caption": "福州森林公园的千年古榕树。",
+        "zhCaption": "福州森林公园的千年古榕树。"
       }
     ]
   },
@@ -1530,8 +1542,8 @@
   },
   {
     "id": "cn-poi-5a-280",
-    "name": "青城山—都江堰旅游景区",
-    "zhName": "青城山—都江堰旅游景区",
+    "name": "青城山-都江堰",
+    "zhName": "青城山-都江堰",
     "country": "China",
     "zhCountry": "中国",
     "continent": "Asia",
@@ -3154,8 +3166,8 @@
   },
   {
     "id": "jp-poi-ja-96feb1502cb846",
-    "name": "大坂城",
-    "zhName": "大坂城",
+    "name": "大坂城-天守阁",
+    "zhName": "大坂城-天守阁",
     "country": "Japan",
     "zhCountry": "日本",
     "continent": "Asia",
@@ -3333,30 +3345,6 @@
     ]
   },
   {
-    "id": "jp-poi-osm-5336401732",
-    "name": "眼镜桥",
-    "zhName": "眼镜桥",
-    "country": "Japan",
-    "zhCountry": "日本",
-    "continent": "Asia",
-    "region": {
-      "label": "长崎县",
-      "zhLabel": "长崎县"
-    },
-    "lat": 32.7472925,
-    "lng": 129.8799892,
-    "note": "",
-    "zhNote": "",
-    "photos": [
-      {
-        "src": "/footprint/photos/jp-poi-osm-5336401732/001.jpg",
-        "previewSrc": "/footprint/photos/previews/jp-poi-osm-5336401732/001.jpg",
-        "caption": "",
-        "zhCaption": ""
-      }
-    ]
-  },
-  {
     "id": "jp-42202",
     "name": "佐世保市",
     "zhName": "佐世保市",
@@ -3382,8 +3370,8 @@
   },
   {
     "id": "cn-poi-5a-147",
-    "name": "白水洋·鸳鸯溪旅游景区",
-    "zhName": "白水洋·鸳鸯溪旅游景区",
+    "name": "白水洋-鸳鸯溪",
+    "zhName": "白水洋-鸳鸯溪",
     "country": "China",
     "zhCountry": "中国",
     "continent": "Asia",
@@ -3863,6 +3851,30 @@
       {
         "src": "/footprint/photos/cn-533401/007.jpg",
         "previewSrc": "/footprint/photos/previews/cn-533401/007.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
+  },
+  {
+    "id": "jp-42204",
+    "name": "谏早市",
+    "zhName": "谏早市",
+    "country": "Japan",
+    "zhCountry": "日本",
+    "continent": "Asia",
+    "region": {
+      "label": "长崎县",
+      "zhLabel": "长崎县"
+    },
+    "lat": 32.845423,
+    "lng": 130.049093,
+    "note": "",
+    "zhNote": "",
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-42204/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-42204/001.jpg",
         "caption": "",
         "zhCaption": ""
       }
