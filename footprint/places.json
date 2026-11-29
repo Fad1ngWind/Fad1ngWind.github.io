@@ -2969,6 +2969,18 @@
         "previewSrc": "/footprint/photos/previews/jp-city-26100/003.jpg",
         "caption": "",
         "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-city-26100/004.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-city-26100/004.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-city-26100/005.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-city-26100/005.jpg",
+        "caption": "",
+        "zhCaption": ""
       }
     ]
   },
@@ -3041,7 +3053,20 @@
     "lng": 135.84833,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-ja-fcc8bf63413bef/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-fcc8bf63413bef/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-poi-ja-fcc8bf63413bef/002.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-fcc8bf63413bef/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-poi-ja-0fdf77ffb34aa6",
@@ -3058,7 +3083,14 @@
     "lng": 135.78431,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-ja-0fdf77ffb34aa6/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-0fdf77ffb34aa6/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-29201",
@@ -3075,7 +3107,50 @@
     "lng": 135.80632,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-29201/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-29201/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-29201/002.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-29201/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-29201/003.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-29201/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-29201/004.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-29201/004.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-29201/005.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-29201/005.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-29201/006.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-29201/006.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-29201/007.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-29201/007.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-poi-ja-96feb1502cb846",
@@ -3092,7 +3167,20 @@
     "lng": 135.52584,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-ja-96feb1502cb846/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-96feb1502cb846/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-poi-ja-96feb1502cb846/002.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-96feb1502cb846/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-poi-ja-0a86b67ea02b0e",
@@ -3109,7 +3197,20 @@
     "lng": 135.50139,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-ja-0a86b67ea02b0e/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-0a86b67ea02b0e/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-poi-ja-0a86b67ea02b0e/002.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-0a86b67ea02b0e/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-poi-ja-dde06e799f2495",
@@ -3126,7 +3227,26 @@
     "lng": 135.43306,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-ja-dde06e799f2495/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-dde06e799f2495/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-poi-ja-dde06e799f2495/002.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-dde06e799f2495/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-poi-ja-dde06e799f2495/003.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-dde06e799f2495/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-poi-ja-2a52eaf29a0ba0",
@@ -3143,7 +3263,14 @@
     "lng": 135.50633,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-ja-2a52eaf29a0ba0/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-ja-2a52eaf29a0ba0/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-city-27100",
@@ -3160,7 +3287,26 @@
     "lng": 135.49825,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-city-27100/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-city-27100/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-city-27100/002.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-city-27100/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/jp-city-27100/003.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-city-27100/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-poi-osm-11089385405",
@@ -3177,7 +3323,14 @@
     "lng": 129.6790033,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-osm-11089385405/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-osm-11089385405/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-poi-osm-5336401732",
@@ -3194,7 +3347,14 @@
     "lng": 129.8799892,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-poi-osm-5336401732/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-poi-osm-5336401732/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "jp-42202",
@@ -3211,7 +3371,14 @@
     "lng": 129.72326,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/jp-42202/001.jpg",
+        "previewSrc": "/footprint/photos/previews/jp-42202/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "cn-poi-5a-147",
