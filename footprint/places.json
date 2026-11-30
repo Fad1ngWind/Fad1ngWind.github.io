@@ -3064,8 +3064,8 @@
   },
   {
     "id": "jp-poi-ja-0fdf77ffb34aa6",
-    "name": "药师寺",
-    "zhName": "药师寺",
+    "name": "兴福寺",
+    "zhName": "兴福寺",
     "country": "Japan",
     "zhCountry": "日本",
     "continent": "Asia",
@@ -3073,8 +3073,8 @@
       "label": "奈良县",
       "zhLabel": "奈良县"
     },
-    "lat": 34.66836,
-    "lng": 135.78431,
+    "lat": 34.6825186,
+    "lng": 135.8302459,
     "note": "",
     "zhNote": "",
     "photos": [
