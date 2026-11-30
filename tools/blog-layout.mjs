@@ -22,7 +22,9 @@ function blogHeader() {
   <header class="readme-site-header">
     <nav class="readme-nav" aria-label="Site navigation">
       <a class="home-link" href="/">← Home</a>
-      <a href="/posts/">Blog</a>
+      <a href="/posts/" aria-current="page">Blog</a>
+      <a href="/about/">About</a>
+      <a href="/footprint/">Footprint</a>
       <a href="/assets/homepage/Zhang-Huarui-CV.pdf?v=20261123">Résumé <span aria-hidden="true">↗</span></a>
     </nav>
   </header>`;
@@ -32,7 +34,6 @@ function blogTools(current) {
   const menu = [
     ["archives", "归档"],
     ["search", "搜索"],
-    ["about", "关于"],
   ];
 
   return `<nav class="blog-tools" aria-label="博客工具">

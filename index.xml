@@ -4,7 +4,7 @@
   <link>https://www.zhr8997.cn/</link>
   <description>Zhanghr 的个人博客</description>
   <language>zh-CN</language>
-  <lastBuildDate>Thu, 06 Aug 2026 09:21:16 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 15:15:58 GMT</lastBuildDate>
   <item>
       <title>从 VLM 到 VLA：具身智能系统中的模型、环境与控制层</title>
       <link>https://www.zhr8997.cn/posts/从-vlm-到-vla-具身智能系统中的模型-环境与控制层/</link>
@@ -17,7 +17,7 @@
       <link>https://www.zhr8997.cn/posts/基于pinn和历元间连续性约束的-gnss-ins-融合定位研究手记/</link>
       <pubDate>Tue, 04 Aug 2026 12:39:20 GMT</pubDate>
       <guid>https://www.zhr8997.cn/posts/基于pinn和历元间连续性约束的-gnss-ins-融合定位研究手记/</guid>
-      <description>记录一次从 GNSS 加权最小二乘误差补偿出发，经数据对齐、约束调整和消融验证完成 PINN-GNSS/INS 融合定位方案的过程。</description>
+      <description>从 GNSS 加权最小二乘误差补偿出发的 PINN-GNSS/INS 融合定位方案。</description>
     </item>
 <item>
       <title>C1 - 有监督的机器学习：回归和分类</title>
@@ -60,13 +60,6 @@
       <pubDate>Mon, 30 Jun 2025 16:00:00 GMT</pubDate>
       <guid>https://www.zhr8997.cn/posts/硬件基本功-电路设计及制造/</guid>
       <description>电路基础、供电保护、PCB 设计与制造学习笔记。</description>
-    </item>
-<item>
-      <title>【理论】Linux学习笔记</title>
-      <link>https://www.zhr8997.cn/posts/linux学习笔记-2025/</link>
-      <pubDate>Wed, 09 Apr 2025 06:29:05 GMT</pubDate>
-      <guid>https://www.zhr8997.cn/posts/linux学习笔记-2025/</guid>
-      <description>Linux 命令、权限、网络与进程管理。</description>
     </item>
 <item>
       <title>【理论】51单片机学习笔记（AI8051U，32bit）</title>

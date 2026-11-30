@@ -22,8 +22,10 @@ test("restyles the shell without rewriting metadata, body content, or scripts", 
   assert.match(updated, /<body class="list blog-readme" id="top">/);
   assert.match(updated, /<a href="\/posts\/">Blog<\/a> \/ Article/);
   assert.match(updated, /id="theme-toggle"/);
-  assert.match(updated, /href="\/about\/">关于/);
-  assert.doesNotMatch(updated, /aria-current="page"/);
+  assert.match(updated, /<a href="\/posts\/" aria-current="page">Blog<\/a>/);
+  assert.match(updated, /<a href="\/about\/">About<\/a>/);
+  assert.match(updated, /<a href="\/footprint\/">Footprint<\/a>/);
+  assert.doesNotMatch(updated, /href="\/about\/">关于/);
 });
 
 test("marks the current section and can be run again without changing the file", () => {

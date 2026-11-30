@@ -1,29 +1,28 @@
 /* Wallpaper order adapted from dmego/home.github.io. See LICENSE. */
 // https://github.com/dmego/home.github.io/blob/gh-pages/assets/json/images.js
-const bingWallpapers = [
-  { path: "/th?id=OHR.Megaptera_EN-US1728719939_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp", theme: "tide" },
-  { path: "/th?id=OHR.BarnOwlsUnite_EN-US9661992435_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp", theme: "amber" },
-  { path: "/th?id=OHR.FirstFrost_EN-US8881008245_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp", theme: "lilac" },
-  { path: "/th?id=OHR.BlueHK_EN-US7870996687_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp", theme: "tide" },
-  { path: "/th?id=OHR.TrailCedars_EN-US2240500417_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp", theme: "leaf" },
+const coverWallpapers = [
+  { src: "/assets/landing/wallpapers/megaptera.webp", theme: "tide" },
+  { src: "/assets/landing/wallpapers/barn-owls-unite.webp", theme: "amber" },
+  { src: "/assets/landing/wallpapers/first-frost.webp", theme: "lilac" },
+  { src: "/assets/landing/wallpapers/blue-hk.webp", theme: "tide" },
+  { src: "/assets/landing/wallpapers/trail-cedars.webp", theme: "leaf" },
 ];
 
 const wallpaper = document.querySelector("#wallpaper");
-const wallpaperPathPattern = /^\/th\?id=OHR\.[a-zA-Z0-9_-]+\.jpg(?:&[a-zA-Z0-9=._-]+)*$/;
-const indexKey = `bing-image-index:${bingWallpapers.map(({ path }) => path.split("&", 1)[0]).join("|")}`;
+const indexKey = `cover-wallpaper-index:${coverWallpapers.map(({ src }) => src).join("|")}`;
 let index = 0;
 
 try {
   const previous = Number.parseInt(sessionStorage.getItem(indexKey), 10);
   if (Number.isInteger(previous) && previous >= 0) {
-    index = (previous + 1) % bingWallpapers.length;
+    index = (previous + 1) % coverWallpapers.length;
   }
   sessionStorage.setItem(indexKey, String(index));
 } catch {
   // A browser without session storage can still show the first wallpaper.
 }
 
-const { path, theme } = bingWallpapers[index];
+const { src, theme } = coverWallpapers[index];
 const panel = document.querySelector("#panel");
 const avatar = document.querySelector(".avatar-flip");
 
@@ -41,9 +40,11 @@ if (avatar) {
   avatar.addEventListener("click", () => setFlipped(avatar.getAttribute("aria-pressed") !== "true"));
 }
 
-if (wallpaper && wallpaperPathPattern.test(path)) {
-  wallpaper.addEventListener("load", () => {
-    wallpaper.classList.add("is-loaded");
-  }, { once: true });
-  wallpaper.src = new URL(path, "https://cn.bing.com").href;
+if (wallpaper) {
+  const markLoaded = () => wallpaper.classList.add("is-loaded");
+  wallpaper.addEventListener("load", markLoaded, { once: true });
+  wallpaper.src = src;
+  if (wallpaper.complete && wallpaper.naturalWidth > 0) {
+    markLoaded();
+  }
 }

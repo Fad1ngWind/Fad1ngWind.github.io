@@ -1,5 +1,4 @@
 import fs from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -9,237 +8,18 @@ const require = createRequire(import.meta.url);
 const { marked } = require("marked");
 const katex = require("katex");
 
-const WORKSPACE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_SITE_ROOT =
-  path.basename(WORKSPACE_ROOT) === "Fad1ngWind.github.io"
-    ? WORKSPACE_ROOT
-    : path.join(WORKSPACE_ROOT, "work", "Fad1ngWind.github.io");
 const SITE_ROOT = path.resolve(
-  process.env.BLOG_SITE_ROOT || DEFAULT_SITE_ROOT,
+  process.env.BLOG_SITE_ROOT ||
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
 );
-const SOURCE_ROOT = path.resolve(
-  process.env.BLOG_SOURCE_ROOT || path.join(os.homedir(), "_posts"),
-);
-const RESEARCH_ROOT = path.resolve(
-  process.env.BLOG_RESEARCH_ROOT ||
-    path.join(os.homedir(), "基于PINN和历元间连续性约束的GNSSINS融合定位方法"),
-);
-const EMBODIED_AI_ROOT = path.resolve(
-  process.env.BLOG_EMBODIED_AI_ROOT ||
-    path.join(
-      os.homedir(),
-      "Documents",
-      "Codex",
-      "2026-08-06",
-      "referenced-chatgpt-conversation-this-is-an-2",
-      "outputs",
-      "vla-vlm-embodied-ai-blog",
-    ),
+const CONTENT_ROOT = path.resolve(
+  process.env.BLOG_CONTENT_ROOT || path.resolve(SITE_ROOT, "..", "content", "posts"),
 );
 const KATEX_DIST_ROOT = path.dirname(require.resolve("katex"));
 const SITE_URL = "https://www.zhr8997.cn";
 const AUTHOR = "ZHR";
 
-function sourcePath(...segments) {
-  return path.join(SOURCE_ROOT, ...segments);
-}
-
-function researchSourcePath(...segments) {
-  return path.join(RESEARCH_ROOT, ...segments);
-}
-
-function embodiedAiSourcePath(...segments) {
-  return path.join(EMBODIED_AI_ROOT, ...segments);
-}
-
-const legacyImports = [
-  {
-    source: sourcePath("（杂）旅游攻略合集.md"),
-    slug: "旅游攻略合集",
-    title: "（杂）旅游攻略合集",
-    category: "日记",
-    tags: [],
-    summary: "旅行路线备忘与分享",
-  },
-  {
-    source: sourcePath("【理论】《ARM cortex-M3权威指南》学习笔记.md"),
-    slug: "arm-cortex-m3学习笔记",
-    title: "【理论】《ARM Cortex-M3 权威指南》学习笔记",
-    category: "理论",
-    tags: ["cortex-M3"],
-    summary: "《ARM Cortex-M3 权威指南》阅读笔记。",
-  },
-  {
-    source: sourcePath("【理论】51单片机学习笔记（AI8051U，32bit）.md"),
-    slug: "51单片机学习笔记",
-    title: "【理论】51单片机学习笔记（AI8051U，32bit）",
-    category: "理论",
-    tags: ["STM51"],
-    summary: "AI8051U 32bit 单片机学习笔记。",
-  },
-  {
-    source: sourcePath("【理论】Linux学习笔记.md"),
-    slug: "linux学习笔记-2025",
-    title: "【理论】Linux学习笔记",
-    category: "理论",
-    tags: ["Linux"],
-    summary: "Linux 命令、权限、网络与进程管理。",
-  },
-  {
-    source: sourcePath("【前端】个人博客开发日记 - 基于hexo+butterfly.md"),
-    slug: "个人博客开发日记",
-    title: "【前端】个人博客开发日记 - 基于 Hexo + Butterfly",
-    category: "实操",
-    tags: ["Hexo"],
-    summary: "第一版个人博客的搭建过程，基于 Hexo + Butterfly。",
-  },
-  {
-    source: sourcePath("【日记】.md"),
-    slug: "日记-第一篇",
-    title: "【日记】",
-    category: "日记",
-    tags: ["生活"],
-    summary: "这是一篇日记",
-  },
-];
-
-const currentImports = [
-  {
-    source: embodiedAiSourcePath(
-      "从 VLM 到 VLA：具身智能系统中的模型、环境与控制层.md",
-    ),
-    slug: "从-vlm-到-vla-具身智能系统中的模型-环境与控制层",
-    title: "从 VLM 到 VLA：具身智能系统中的模型、环境与控制层",
-    date: "2026-08-06 11:21:18",
-    category: "理论",
-    tags: ["具身智能", "VLM", "VLA", "机器人"],
-    summary:
-      "梳理 LLM、VLM、VLA、世界模型与具身智能的边界，以及仿真、训练、规划和控制在机器人闭环中的位置。",
-    copyLocalImages: true,
-    stripTitleHeading: true,
-  },
-  {
-    source: researchSourcePath(
-      "基于PINN和历元间连续性约束的GNSSINS融合定位研究手记.md",
-    ),
-    slug: "基于pinn和历元间连续性约束的-gnss-ins-融合定位研究手记",
-    title: "基于 PINN 和历元间连续性约束的 GNSS/INS 融合定位研究手记",
-    date: "2026-08-04 20:39:20",
-    category: "理论",
-    tags: ["GNSS", "INS", "PINN"],
-    summary:
-      "从 GNSS 加权最小二乘误差补偿出发的 PINN-GNSS/INS 融合定位方案。",
-    copyLocalImages: true,
-    stripTitleHeading: true,
-  },
-  {
-    source: sourcePath("posts", "电机控制", "电机控制.md"),
-    slug: "电机控制",
-    title: "电机控制",
-    date: "2025-08-01 00:00:00",
-    category: "实操",
-    tags: ["电机控制"],
-    summary: "直流有刷电机、电机驱动与控制学习笔记。",
-    copyLocalImages: true,
-  },
-  {
-    source: sourcePath(
-      "posts",
-      "硬件基本功：电路设计及制造",
-      "硬件基本功：电路设计及制造.md",
-    ),
-    slug: "硬件基本功-电路设计及制造",
-    title: "硬件基本功：电路设计及制造",
-    date: "2025-07-01 00:00:00",
-    category: "理论",
-    tags: ["电路"],
-    summary: "电路基础、供电保护、PCB 设计与制造学习笔记。",
-    copyLocalImages: true,
-  },
-  {
-    source: sourcePath("posts", "机器视觉", "机器视觉.md"),
-    slug: "机器视觉",
-    title: "机器视觉",
-    date: "2025-07-31 00:00:00",
-    category: "实操",
-    tags: ["机器视觉"],
-    summary: "MicroPython 机器视觉与常用图像处理学习笔记。",
-    copyLocalImages: true,
-  },
-  {
-    source: sourcePath(
-      "posts",
-      "C1 - 有监督的机器学习：回归和分类",
-      "C1 - 有监督的机器学习：回归和分类.md",
-    ),
-    slug: "c1-有监督的机器学习-回归和分类",
-    title: "C1 - 有监督的机器学习：回归和分类",
-    date: "2026-03-30 00:00:00",
-    category: "理论",
-    tags: ["机器学习"],
-    summary: "有监督学习、回归、分类与梯度下降学习笔记。",
-    copyLocalImages: true,
-  },
-  {
-    source: sourcePath(
-      "posts",
-      "载波相位引入在 pyRTKLIB 中的实现研究",
-      "载波相位引入在 pyRTKLIB 中的实现研究.md",
-    ),
-    slug: "载波相位引入在-pyrtklib-中的实现研究",
-    title: "载波相位引入在 pyRTKLIB 中的实现研究",
-    date: "2025-10-22 00:00:00",
-    category: "理论",
-    tags: ["GNSS", "pyRTKLIB"],
-    summary: "GNSS 载波相位观测在 pyRTKLIB 中的引入与实现记录。",
-    copyLocalImages: true,
-  },
-  {
-    source: sourcePath(
-      "posts",
-      "SPI、UART、RS232、RS485、IIC 通信总线协议",
-      "SPI、UART、RS232、RS485、IIC 通信总线协议.md",
-    ),
-    slug: "通信总线协议",
-    title: "SPI、UART、RS232、RS485、IIC 通信总线协议",
-    date: "2025-03-29 00:00:00",
-    category: "理论",
-    tags: ["通信协议"],
-    summary: "串行通信基础与常用通信总线协议学习笔记。",
-    copyLocalImages: true,
-  },
-  {
-    source: sourcePath(
-      "posts",
-      "STM32第二部分学习（待命中）",
-      "STM32第二部分学习（待命中）.md",
-    ),
-    slug: "stm32第二部分学习",
-    title: "STM32第二部分学习（待命中）",
-    date: "2025-07-11 00:00:00",
-    category: "实操",
-    tags: ["STM32"],
-    summary: "STM32 寄存器、串口、总线与常用外设学习笔记。",
-    copyLocalImages: true,
-  },
-  {
-    source: sourcePath("posts", "STM32第一部分学习", "STM32第一部分学习.md"),
-    slug: "stm32第一部分学习",
-    title: "STM32第一部分学习",
-    date: "2025-03-30 00:00:00",
-    category: "",
-    tags: ["STM32"],
-    summary: "STM32 外设学习笔记：GPIO、定时器、串口、ADC 与 DMA。",
-    copyLocalImages: true,
-  },
-];
-
-const currentTitles = new Set(currentImports.map((post) => post.title));
-const imports = [
-  ...legacyImports.filter((post) => !currentTitles.has(post.title)),
-  ...currentImports,
-];
-const postSlugsByTitle = new Map(imports.map((post) => [post.title, post.slug]));
+const postSlugsByTitle = new Map();
 
 const existingPosts = [
   {
@@ -288,20 +68,139 @@ function stripTags(value = "") {
     .trim();
 }
 
+function parseFrontMatterValue(rawValue) {
+  const trimmed = rawValue.trim();
+  if (!trimmed) return "";
+  if (trimmed === "true") return true;
+  if (trimmed === "false") return false;
+  if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) return parsed.map((item) => String(item).trim()).filter(Boolean);
+    } catch {
+      const inner = trimmed.slice(1, -1).trim();
+      if (!inner) return [];
+      return inner
+        .split(",")
+        .map((item) => item.trim().replace(/^['"]|['"]$/g, ""))
+        .filter(Boolean);
+    }
+  }
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    try {
+      if (trimmed.startsWith('"')) return JSON.parse(trimmed);
+    } catch {
+      // Fall through to simple quote stripping.
+    }
+    return trimmed.slice(1, -1);
+  }
+  return trimmed;
+}
+
 function parseFrontMatter(source) {
   const match = source.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
   if (!match) return { data: {}, body: source };
 
   const data = {};
+  let currentListKey = null;
   for (const line of match[1].split(/\r?\n/)) {
+    const listItem = line.match(/^\s*-\s+(.*)$/);
+    if (listItem && currentListKey) {
+      if (!Array.isArray(data[currentListKey])) data[currentListKey] = [];
+      const val = parseFrontMatterValue(listItem[1]);
+      if (val !== "") data[currentListKey].push(String(val));
+      continue;
+    }
+
     const separator = line.indexOf(":");
-    if (separator === -1) continue;
+    if (separator === -1) {
+      currentListKey = null;
+      continue;
+    }
+
     const key = line.slice(0, separator).trim();
-    let value = line.slice(separator + 1).trim();
-    value = value.replace(/^['"]|['"]$/g, "");
-    data[key] = value;
+    const rawValue = line.slice(separator + 1).trim();
+    if (!rawValue) {
+      data[key] = [];
+      currentListKey = key;
+      continue;
+    }
+    currentListKey = null;
+    data[key] = parseFrontMatterValue(rawValue);
   }
   return { data, body: source.slice(match[0].length) };
+}
+
+async function discoverPosts(contentRoot) {
+  const entries = await fs.readdir(contentRoot, { withFileTypes: true });
+  const discovered = [];
+
+  for (const entry of entries) {
+    if (entry.name.startsWith(".") || entry.name.startsWith("_")) continue;
+    let sourcePath;
+    let defaultSlug;
+    if (entry.isDirectory()) {
+      sourcePath = path.join(contentRoot, entry.name, "index.md");
+      defaultSlug = entry.name;
+      try {
+        await fs.access(sourcePath);
+      } catch {
+        continue;
+      }
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      sourcePath = path.join(contentRoot, entry.name);
+      defaultSlug = entry.name.replace(/\.md$/i, "");
+    } else {
+      continue;
+    }
+
+    const raw = await fs.readFile(sourcePath, "utf8");
+    const { data, body } = parseFrontMatter(raw);
+    if (data.draft === true || data.draft === "true") continue;
+
+    const title = String(data.title || defaultSlug).trim();
+    const slug = String(data.slug || defaultSlug).trim();
+    const date = String(data.date || "").trim();
+    if (!date) {
+      throw new Error(`文章缺少 date Frontmatter：${sourcePath}`);
+    }
+    const category = typeof data.category === "string"
+      ? data.category.trim()
+      : typeof data.categories === "string"
+        ? data.categories.trim()
+        : Array.isArray(data.categories) && data.categories.length
+          ? String(data.categories[0]).trim()
+          : "";
+    const tags = Array.isArray(data.tags)
+      ? data.tags.map((item) => String(item).trim()).filter(Boolean)
+      : typeof data.tags === "string" && data.tags.trim()
+        ? [data.tags.trim()]
+        : [];
+    const summary = typeof data.summary === "string"
+      ? data.summary.trim()
+      : typeof data.description === "string"
+        ? data.description.trim()
+        : "";
+
+    discovered.push({
+      source: sourcePath,
+      slug,
+      title,
+      date,
+      category,
+      tags,
+      summary,
+      copyLocalImages: data.copyLocalImages !== false,
+      stripTitleHeading: data.stripTitleHeading === true,
+      body,
+      data,
+    });
+  }
+
+  return discovered;
 }
 
 function encodePublicPath(relativePath) {
@@ -929,12 +828,17 @@ async function auditRenderedPosts() {
 }
 
 async function importPosts() {
+  const imports = await discoverPosts(CONTENT_ROOT);
+  postSlugsByTitle.clear();
+  for (const post of [...existingPosts, ...imports]) {
+    postSlugsByTitle.set(post.title, post.slug);
+  }
+
   const generated = [];
   await copyKatexAssets();
 
   for (const config of imports) {
-    const source = await fs.readFile(config.source, "utf8");
-    const { data, body } = parseFrontMatter(source);
+    const { data, body } = config;
     const articleBody = config.stripTitleHeading
       ? body.replace(/^#\s+[^\n]+\r?\n+/, "")
       : body;
@@ -959,7 +863,6 @@ async function importPosts() {
 
     generated.push({
       ...config,
-      date: config.date || data.date,
       summary,
       readingTime: readingTime(plainText),
       searchContent: plainText,

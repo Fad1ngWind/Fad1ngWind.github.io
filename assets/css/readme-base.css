@@ -32,6 +32,10 @@
 
 .readme-nav a { color: var(--readme-nav-muted, var(--readme-muted)); text-decoration: none; }
 .readme-nav a:hover { text-decoration: underline; }
+.readme-nav a[aria-current="page"] {
+  color: var(--readme-nav-text, var(--readme-text));
+  font-weight: 600;
+}
 .readme-nav .home-link {
   margin-inline-end: auto;
   color: var(--readme-nav-text, var(--readme-text));
