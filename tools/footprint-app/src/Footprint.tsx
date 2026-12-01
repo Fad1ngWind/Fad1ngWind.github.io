@@ -170,22 +170,6 @@ const northAmericaCountryOrder: Partial<Record<FootprintPlace["country"], number
   Mexico: 2,
 };
 
-const regionUnitLabels: Partial<
-  Record<
-    FootprintPlace["country"],
-    { label: string; zhLabel: string }
-  >
-> = {
-  China: { label: "provinces", zhLabel: "省份" },
-  USA: { label: "states", zhLabel: "州" },
-  Japan: { label: "prefectures", zhLabel: "都道府县" },
-  Canada: { label: "provinces", zhLabel: "省" },
-};
-
-const placeCountLabel = (count: number, isChinese: boolean) =>
-  isChinese ? `${count} 城市 / 地点` : `${count} ${count === 1 ? "place" : "places"}`;
-
-
 type MapCenter = [number, number];
 type FootprintPlaceFeatureProperties = {
   id: string;
@@ -1374,7 +1358,7 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
   const toggleCountryGroup = (countryGroupKey: string) => {
     setExpandedCountries((current) => ({
       ...current,
-      [countryGroupKey]: !current[countryGroupKey],
+      [countryGroupKey]: !(current[countryGroupKey] ?? true),
     }));
   };
 
@@ -1688,137 +1672,122 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
         </div>
       </section>
 
-      {places.length > 0 && (
-      <section className="footprint-section space-y-4" aria-labelledby="footprint-places-title">
-        <h2 id="footprint-places-title">{isChinese ? "地点列表" : "Places"}</h2>
-        {cityGroups.filter(({ countries }) => countries.length > 0).map(({ continent, countries }) => {
-          const continentStyle = continentStyles[continent];
-          return (
-            <div key={continent} className="space-y-2">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-1 dark:border-slate-700">
-                <h3 className="text-lg font-semibold text-slate-900">
-                  {isChinese ? continentStyle.zhLabel : continentStyle.label}
-                </h3>
-                <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400">
-                  {countries.reduce((sum, group) => sum + group.places.length, 0)}
-                </span>
-              </div>
-              <div className="grid items-start gap-3">
-                {countries.length ? (
-                  countries.map(({ country, places: countryPlaces, regionGroups }) => {
-                    const style = getCountryStyle(countryPlaces[0]);
-                    const regionUnit = regionUnitLabels[country];
-                    const regionCount = regionGroups.filter(({ region }) => region).length;
-                    const countryGroupKey = `${continent}:${country}`;
-                    const isCountryExpanded = Boolean(expandedCountries[countryGroupKey]);
-                    const countryName = isChinese ? style.zhLabel : style.label;
-                    const countrySummary =
-                      regionUnit && regionCount
-                        ? isChinese
-                          ? `${regionCount} ${regionUnit.zhLabel}，${placeCountLabel(
-                              countryPlaces.length,
-                              isChinese,
-                            )}`
-                          : `${regionCount} ${regionUnit.label}, ${placeCountLabel(
-                              countryPlaces.length,
-                              isChinese,
-                            )}`
-                        : placeCountLabel(countryPlaces.length, isChinese);
-                    return (
-                      <article
-                        key={countryGroupKey}
-                        className="footprint-place-card"
-                      >
-                        <button
-                          type="button"
-                          aria-expanded={isCountryExpanded}
-                          aria-label={
-                            isChinese
-                              ? `${isCountryExpanded ? "收起" : "展开"}${countryName}地点列表`
-                              : `${isCountryExpanded ? "Collapse" : "Expand"} ${countryName} place list`
-                          }
-                          title={
-                            isChinese
-                              ? isCountryExpanded
-                                ? "收起"
-                                : "展开"
-                              : isCountryExpanded
-                                ? "Collapse"
-                                : "Expand"
-                          }
-                          onClick={() => toggleCountryGroup(countryGroupKey)}
-                          className="flex w-full items-center justify-between gap-3 text-left"
-                        >
-                          <div className="flex min-w-0 items-center gap-2">
-                            <span
-                              className="h-2.5 w-2.5 shrink-0 rounded-full"
-                              style={{ backgroundColor: style.color }}
-                            />
-                            <h4 className="truncate text-[15px] font-semibold text-slate-900">
-                              {countryName}
-                            </h4>
-                          </div>
-                          <span className="flex shrink-0 items-center gap-2 text-right text-[12px] text-slate-500 dark:text-slate-400">
-                            <span>{countrySummary}</span>
-                            <ChevronRight
-                              size={15}
-                              className={`transition-transform ${isCountryExpanded ? "rotate-90" : ""}`}
-                            />
-                          </span>
-                        </button>
-                        {isCountryExpanded && (
-                          <div className="footprint-region-grid mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
-                            {regionGroups.map(({ key, region, places: regionPlaces }) => (
-                              <div key={`${country}-${key}`} className="min-w-0 space-y-1.5">
-                                {region && (
-                                  <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-1 dark:border-slate-800">
-                                    <span className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">
-                                      {isChinese ? getChineseRegionDisplayName(region.zhLabel) : region.label}
-                                    </span>
-                                    <span className="shrink-0 text-[11px] text-slate-400 dark:text-slate-500">
-                                      {placeCountLabel(regionPlaces.length, isChinese)}
-                                    </span>
-                                  </div>
-                                )}
-                                <div className="flex flex-wrap gap-1.5">
-                                  {regionPlaces.map((place) => (
-                                    <button
-                                      type="button"
-                                      key={place.id}
-                                      onClick={() => focusListedPlace(place)}
-                                      className="group inline-flex max-w-full items-center gap-1.5 rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left transition-colors hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-950 dark:hover:border-slate-600 dark:hover:bg-slate-800"
-                                    >
-                                      <span className="min-w-0 break-words text-[13px] font-semibold leading-snug text-slate-800 group-hover:text-slate-950 dark:text-slate-100 dark:group-hover:text-white">
-                                        {displayName(place)}
-                                      </span>
-                                      <MapPin
-                                        size={12}
-                                        className="shrink-0 text-slate-400 transition-colors group-hover:text-slate-700 dark:group-hover:text-slate-200"
-                                      />
-                                    </button>
+      {places.length > 0 && (() => {
+        const activeContinents = cityGroups.filter(({ countries }) => countries.length > 0);
+        const showContinentHeading = activeContinents.length > 1;
+        return (
+          <section className="footprint-section" aria-labelledby="footprint-places-title">
+            <div className="footprint-section-heading">
+              <h2 id="footprint-places-title">{isChinese ? "地点列表" : "Places"}</h2>
+            </div>
+            <div className="footprint-continent-stack">
+              {activeContinents.map(({ continent, countries }) => {
+                const continentStyle = continentStyles[continent];
+                return (
+                  <div key={continent} className="footprint-continent-group">
+                    {showContinentHeading && (
+                      <h3 className="footprint-continent-title">
+                        {isChinese ? continentStyle.zhLabel : continentStyle.label}
+                      </h3>
+                    )}
+                    <div className="footprint-country-list">
+                      {countries.map(({ country, places: countryPlaces, regionGroups }) => {
+                        const style = getCountryStyle(countryPlaces[0]);
+                        const countryGroupKey = `${continent}:${country}`;
+                        const isCountryExpanded = expandedCountries[countryGroupKey] ?? true;
+                        const countryName = isChinese ? style.zhLabel : style.label;
+                        return (
+                          <article
+                            key={countryGroupKey}
+                            className={`footprint-country-block${isCountryExpanded ? " is-open" : ""}`}
+                            style={{ "--country-accent": style.color } as CSSProperties}
+                          >
+                            <button
+                              type="button"
+                              aria-expanded={isCountryExpanded}
+                              aria-label={
+                                isChinese
+                                  ? `${isCountryExpanded ? "收起" : "展开"}${countryName}地点列表`
+                                  : `${isCountryExpanded ? "Collapse" : "Expand"} ${countryName} place list`
+                              }
+                              title={
+                                isChinese
+                                  ? isCountryExpanded
+                                    ? "收起"
+                                    : "展开"
+                                  : isCountryExpanded
+                                    ? "Collapse"
+                                    : "Expand"
+                              }
+                              onClick={() => toggleCountryGroup(countryGroupKey)}
+                              className="footprint-country-header"
+                            >
+                              <span className="footprint-country-header-left">
+                                <span
+                                  className="footprint-country-dot"
+                                  style={{ backgroundColor: style.color }}
+                                />
+                                <h4 className="footprint-country-name">{countryName}</h4>
+                              </span>
+                              <ChevronRight
+                                size={15}
+                                className="footprint-country-chevron"
+                                aria-hidden="true"
+                              />
+                            </button>
+                            <div
+                              className="footprint-country-accordion"
+                              aria-hidden={!isCountryExpanded}
+                            >
+                              <div className="footprint-country-accordion-inner">
+                                <div className="footprint-region-grid">
+                                  {regionGroups.map(({ key, region, places: regionPlaces }) => (
+                                    <div key={`${country}-${key}`} className="footprint-province-block">
+                                      {region && (
+                                        <div className="footprint-province-head">
+                                          <span className="footprint-province-title">
+                                            {isChinese
+                                              ? getChineseRegionDisplayName(region.zhLabel)
+                                              : region.label}
+                                          </span>
+                                        </div>
+                                      )}
+                                      <div className="footprint-place-flow">
+                                        {regionPlaces.map((place) => (
+                                          <span key={place.id} className="footprint-place-node">
+                                            <button
+                                              type="button"
+                                              tabIndex={isCountryExpanded ? undefined : -1}
+                                              onClick={() => focusListedPlace(place)}
+                                              className="footprint-place-item"
+                                            >
+                                              <span>{displayName(place)}</span>
+                                              <MapPin
+                                                size={10.5}
+                                                strokeWidth={1.65}
+                                                className="footprint-place-pin"
+                                                aria-hidden="true"
+                                              />
+                                            </button>
+                                          </span>
+                                        ))}
+                                      </div>
+                                    </div>
                                   ))}
                                 </div>
                               </div>
-                            ))}
-                          </div>
-                        )}
-                      </article>
-                    );
-                  })
-                ) : (
-                  <div
-                    className="border border-dashed border-slate-200 bg-white px-3 py-4 text-[13px] text-slate-500 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
-                    style={{ backgroundColor: continentStyle.soft }}
-                  >
-                    {isChinese ? "尚未标记地点。" : "No places marked yet."}
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
                   </div>
-                )}
-              </div>
+                );
+              })}
             </div>
-          );
-        })}
-      </section>
-      )}
+          </section>
+        );
+      })()}
 
       {selectedPlace &&
         createPortal(
