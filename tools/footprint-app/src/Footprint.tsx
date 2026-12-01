@@ -1754,22 +1754,21 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                                       )}
                                       <div className="footprint-place-flow">
                                         {regionPlaces.map((place) => (
-                                          <span key={place.id} className="footprint-place-node">
-                                            <button
-                                              type="button"
-                                              tabIndex={isCountryExpanded ? undefined : -1}
-                                              onClick={() => focusListedPlace(place)}
-                                              className="footprint-place-item"
-                                            >
-                                              <span>{displayName(place)}</span>
-                                              <MapPin
-                                                size={10.5}
-                                                strokeWidth={1.65}
-                                                className="footprint-place-pin"
-                                                aria-hidden="true"
-                                              />
-                                            </button>
-                                          </span>
+                                          <button
+                                            key={place.id}
+                                            type="button"
+                                            tabIndex={isCountryExpanded ? undefined : -1}
+                                            onClick={() => focusListedPlace(place)}
+                                            className="footprint-place-item"
+                                          >
+                                            <span>{displayName(place)}</span>
+                                            <MapPin
+                                              size={10.5}
+                                              strokeWidth={1.65}
+                                              className="footprint-place-pin"
+                                              aria-hidden="true"
+                                            />
+                                          </button>
                                         ))}
                                       </div>
                                     </div>
