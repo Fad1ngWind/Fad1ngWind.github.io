@@ -362,19 +362,58 @@ body.blog-readme {
   .blog-readme .post-single { font-size: 1.36rem; }
 }
 
-@media (min-width: 1080px) {
-  .blog-readme .post-single:has(> .toc) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 15.5rem);
-    grid-template-areas: "header header" "content toc" "footer footer";
-    column-gap: 1.6rem;
-    align-items: start;
+@media (min-width: 1180px) {
+  .blog-readme .post-single {
+    position: static;
   }
-  .blog-readme .post-header { grid-area: header; }
-  .blog-readme .post-content { grid-area: content; }
-  .blog-readme .post-footer { grid-area: footer; }
-  .blog-readme .post-single > .toc { grid-area: toc; position: sticky; top: 1.1rem; }
-  .blog-readme .toc .inner { max-height: min(68vh, 42rem); }
+  .blog-readme .post-single > .toc {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 1.8rem);
+    width: min(21rem, calc((100vw - var(--readme-frame)) / 2 - 3.6rem));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: .84em;
+  }
+  .blog-readme .post-single > .toc details {
+    position: sticky;
+    top: 1.5rem;
+    padding: .2rem 0;
+  }
+  .blog-readme .post-single > .toc details summary {
+    padding: 0 0 .55rem .75rem;
+    color: var(--secondary);
+    font: 600 .86rem/1.4 var(--font-mono);
+    letter-spacing: .04em;
+    list-style: none;
+  }
+  .blog-readme .post-single > .toc details summary::-webkit-details-marker {
+    display: none;
+  }
+  .blog-readme .post-single > .toc .inner {
+    margin: 0;
+    padding: 0 .35rem 0 0;
+    border-left: 1px solid var(--border);
+    max-height: calc(100vh - 5.5rem);
+    scrollbar-width: thin;
+  }
+  .blog-readme .post-single > .toc a {
+    padding: .24rem .45rem .24rem .75rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    border-radius: 0 .25rem .25rem 0;
+    line-height: 1.45;
+  }
+  .blog-readme .post-single > .toc a.is-active {
+    border-left-color: var(--blog-blue);
+    background: rgb(93 134 223 / 8%);
+    color: var(--blog-blue);
+    font-weight: 600;
+  }
 }
 
 @media (max-width: 730px) {

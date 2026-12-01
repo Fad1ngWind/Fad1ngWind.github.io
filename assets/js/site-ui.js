@@ -53,7 +53,7 @@
   const tocDetails = document.querySelector(".post-single > .toc details");
   if (!tocDetails) return;
 
-  const desktopQuery = window.matchMedia("(min-width: 1080px)");
+  const desktopQuery = window.matchMedia("(min-width: 1180px)");
   const syncTocOpen = (matches) => {
     tocDetails.open = matches;
   };
