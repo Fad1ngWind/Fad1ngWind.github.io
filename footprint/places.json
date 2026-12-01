@@ -2669,8 +2669,8 @@
       {
         "src": "/footprint/photos/jp-13106/002.jpg",
         "previewSrc": "/footprint/photos/previews/jp-13106/002.jpg",
-        "caption": "",
-        "zhCaption": ""
+        "caption": "浅草寺本堂。",
+        "zhCaption": "浅草寺本堂。"
       },
       {
         "src": "/footprint/photos/jp-13106/003.jpg",
@@ -3045,14 +3045,14 @@
       {
         "src": "/footprint/photos/jp-poi-ja-fcc8bf63413bef/001.jpg",
         "previewSrc": "/footprint/photos/previews/jp-poi-ja-fcc8bf63413bef/001.jpg",
-        "caption": "榎本神社的石阶与石灯笼。",
-        "zhCaption": "榎本神社的石阶与石灯笼。"
+        "caption": "榎本神社的石阶。",
+        "zhCaption": "榎本神社的石阶。"
       },
       {
         "src": "/footprint/photos/jp-poi-ja-fcc8bf63413bef/002.jpg",
         "previewSrc": "/footprint/photos/previews/jp-poi-ja-fcc8bf63413bef/002.jpg",
-        "caption": "石灯笼后的春日大社朱红回廊。",
-        "zhCaption": "石灯笼后的春日大社朱红回廊。"
+        "caption": "春日大社的朱红回廊。",
+        "zhCaption": "春日大社的朱红回廊。"
       }
     ]
   },
