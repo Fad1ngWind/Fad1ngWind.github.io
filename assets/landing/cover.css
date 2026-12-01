@@ -63,6 +63,13 @@ body {
   object-fit: cover;
   object-position: center;
   opacity: 0;
+  transition: opacity .55s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-wallpaper {
+    transition: none;
+  }
 }
 
 .panel-wallpaper.is-loaded {

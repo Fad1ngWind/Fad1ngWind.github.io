@@ -6,10 +6,11 @@ const metadata = '<link rel="canonical" href="https://www.zhr8997.cn/posts/examp
 const content = '<article class="post-single"><h1>示例</h1><div class="post-content"><h2 id="math">公式</h2><span class="katex">x</span><img src="/assets/example.webp"></div></article>';
 const oldPage = `<!doctype html>
 <html data-theme="auto">
-<head>${metadata}</head>
+<head>${metadata}<meta name="twitter:card" content="summary"></head>
 <body class="list" id="top">
   <header class="header"><nav id="menu">旧导航</nav></header>
   <main class="main">${content}</main>
+  <footer class="footer"><span>Powered by Hugo &amp; PaperMod</span></footer>
   <script>document.getElementById("theme-toggle")</script>
 </body>
 </html>`;
@@ -19,9 +20,14 @@ test("restyles the shell without rewriting metadata, body content, or scripts", 
   assert.ok(updated.includes(metadata));
   assert.ok(updated.includes(content));
   assert.ok(updated.includes('<script>document.getElementById("theme-toggle")</script>'));
+  assert.ok(updated.includes('<script src="/assets/js/site-ui.js" defer></script>'));
+  assert.ok(updated.includes('property="og:image"'));
+  assert.ok(updated.includes('content="summary_large_image"'));
+  assert.ok(updated.includes("FadingWind</a></span>"));
+  assert.doesNotMatch(updated, /Hugo|PaperMod/);
   assert.match(updated, /<body class="list blog-readme" id="top">/);
   assert.match(updated, /<a href="\/posts\/">Blog<\/a> \/ Article/);
-  assert.match(updated, /id="theme-toggle"/);
+  assert.match(updated, /<nav class="readme-nav"[\s\S]*id="theme-toggle"/);
   assert.match(updated, /<a href="\/posts\/" aria-current="page">Blog<\/a>/);
   assert.match(updated, /<a href="\/about\/">About<\/a>/);
   assert.match(updated, /<a href="\/footprint\/">Footprint<\/a>/);

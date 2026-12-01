@@ -14,6 +14,16 @@
   scrollbar-gutter: stable;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --readme-background: #121824;
+  --readme-paper: #181e2c;
+  --readme-line: #34405b;
+  --readme-text: #e7edf8;
+  --readme-muted: #b1bedb;
+  --readme-blue: #a3baff;
+}
+
 .readme-site-header {
   border-bottom: 1px solid var(--readme-nav-line, var(--readme-line));
   background: var(--readme-nav-paper, var(--readme-paper));
@@ -39,6 +49,44 @@
 .readme-nav .home-link {
   margin-inline-end: auto;
   color: var(--readme-nav-text, var(--readme-text));
+}
+
+.readme-nav .readme-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: .28rem;
+  border: 0;
+  border-radius: .34rem;
+  background: transparent;
+  color: var(--readme-nav-muted, var(--readme-muted));
+  cursor: pointer;
+  line-height: 1;
+}
+
+.readme-nav .readme-theme-toggle:hover {
+  color: var(--readme-nav-text, var(--readme-text));
+  background: rgb(148 163 184 / 16%);
+}
+
+.readme-nav .readme-theme-toggle:focus-visible {
+  outline: 2px solid var(--readme-blue);
+  outline-offset: 2px;
+}
+
+.readme-nav .readme-theme-toggle svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+:root:not([data-theme="dark"]) .readme-theme-toggle #sun {
+  display: none;
+}
+
+[data-theme="dark"] .readme-theme-toggle #moon {
+  display: none;
 }
 
 @media (min-width: 960px) {

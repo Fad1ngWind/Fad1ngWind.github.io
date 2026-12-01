@@ -516,13 +516,8 @@ function sharedScripts() {
       topLink.style.visibility = visible ? "visible" : "hidden";
       topLink.style.opacity = visible ? "1" : "0";
     }, { passive: true });
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const html = document.documentElement;
-      const next = html.dataset.theme === "dark" ? "light" : "dark";
-      html.dataset.theme = next;
-      localStorage.setItem("pref-theme", next);
-    });
-  </script>`;
+  </script>
+  <script src="/assets/js/site-ui.js" defer></script>`;
 }
 
 function pageLayout({
@@ -570,27 +565,35 @@ function pageLayout({
   <link rel="canonical" href="${escapeHtml(canonicalUrl(relativePath))}">
   <link crossorigin="anonymous" href="/assets/css/stylesheet.css" rel="preload stylesheet" as="style">
   <link rel="icon" href="/assets/homepage/favicon.svg?v=original-flower-2026" type="image/svg+xml">
-  <meta name="theme-color" content="#2e2e33">
+  <meta name="theme-color" content="#f4f6f9">
   <meta property="og:url" content="${escapeHtml(canonicalUrl(relativePath))}">
   <meta property="og:site_name" content="Zhanghr">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://www.zhr8997.cn/assets/homepage/og-card.png">
 ${articleMetaBlock}\
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="https://www.zhr8997.cn/assets/homepage/og-card.png">
 ${extraHeadBlock}\
   <script>
-    const savedTheme = localStorage.getItem("pref-theme");
-    document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    (() => {
+      const saved = localStorage.getItem("pref-theme");
+      const theme = saved === "dark" || saved === "light"
+        ? saved
+        : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle("dark", theme === "dark");
+    })();
   </script>
 ${jsonLdBlock}\
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""} id="top">
   ${siteHeader(active)}
   <main class="main">${main}</main>
-  <footer class="footer"><span>&copy; 2026 <a href="/">Zhanghr</a></span> · <span>Powered by <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a></span></footer>
+  <footer class="footer"><span>&copy; 2026 <a href="/">FadingWind</a></span> · <a href="https://github.com/Fad1ngWind" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href="mailto:zhanghr@zjut.edu.cn">Email ↗</a></footer>
   ${sharedScripts()}
 </body>
 </html>

@@ -12,9 +12,15 @@ const sections = new Map([
 const skipLink = '<a class="blog-skip" href="#blog-main">跳到主要内容</a>';
 const fontLink = '<link rel="stylesheet" href="/assets/landing/fonts/jetbrains-mono.css">';
 const styleLink = '<link rel="stylesheet" href="/assets/css/blog-readme.css">';
+const siteUiScript = '<script src="/assets/js/site-ui.js" defer></script>';
+const ogCardUrl = "https://www.zhr8997.cn/assets/homepage/og-card.png";
+const unifiedFooter = '<footer class="footer"><span>&copy; 2026 <a href="/">FadingWind</a></span> · <a href="https://github.com/Fad1ngWind" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href="mailto:zhanghr@zjut.edu.cn">Email ↗</a></footer>';
 const bodyPattern = /<body\b([^>]*)>/i;
 const headerPattern = /(?:<a class="blog-skip"[^>]*>[\s\S]*?<\/a>\s*)?<header class="(?:header|readme-site-header)">[\s\S]*?<\/header>/;
 const mainPattern = /<main class="main"(?: id="blog-main")?>\s*(?:(?:<p class="blog-path"[^>]*>[\s\S]*?<\/p>|<div class="blog-chrome">[\s\S]*?<\/div>)\s*)?/;
+const footerPattern = /<footer class="footer">[\s\S]*?<\/footer>/;
+const inlineThemeScriptTagPattern = /<script>\s*document\.getElementById\("theme-toggle"\)\.addEventListener\([\s\S]*?<\/script>\s*/g;
+const inlineThemeListenerPattern = /\s*document\.getElementById\("theme-toggle"\)\.addEventListener\("click",\s*\(\)\s*=>\s*\{[\s\S]*?\}\);/g;
 const repeatedAuthor = /(<(footer|div) class="(?:entry-footer|archive-meta)"><span[^>]*>[^<]*<\/span>&nbsp;·&nbsp;<span>[^<]*<\/span>)&nbsp;·&nbsp;<span>[^<]*<\/span>(<\/\2>)/g;
 
 function blogHeader() {
@@ -26,6 +32,10 @@ function blogHeader() {
       <a href="/about/">About</a>
       <a href="/footprint/">Footprint</a>
       <a href="/assets/homepage/Zhang-Huarui-CV.pdf?v=20261123">Résumé <span aria-hidden="true">↗</span></a>
+      <button type="button" id="theme-toggle" class="readme-theme-toggle" accesskey="t" title="Toggle theme (Alt + T)" aria-label="Toggle color theme">
+        <svg id="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <svg id="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
     </nav>
   </header>`;
 }
@@ -42,10 +52,6 @@ function blogTools(current) {
         const accesskey = section === "search" ? ' accesskey="/"' : "";
         return `<li><a href="/${section}/"${active}${accesskey}>${label}</a></li>`;
       }).join("")}</ul>
-      <button type="button" id="theme-toggle" accesskey="t" title="切换明暗主题 (Alt + T)" aria-label="切换明暗主题">
-        <svg id="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-        <svg id="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-      </button>
     </nav>`;
 }
 
@@ -65,9 +71,13 @@ export function applyBlogLayout(html, relativePath) {
   const pathLine = listing ? "" : `<p class="blog-path" translate="no">FadingWind <span aria-hidden="true">/</span> ${page}</p>`;
   const layoutClasses = listing ? ["blog-readme", "blog-index"] : ["blog-readme"];
   const links = [fontLink, styleLink].filter((link) => !html.includes(link));
+  const extraMeta = html.includes('property="og:image"')
+    ? ""
+    : `  <meta property="og:image" content="${ogCardUrl}">\n  <meta name="twitter:image" content="${ogCardUrl}">\n`;
 
-  const updated = html
-    .replace("</head>", `${links.map((link) => `  ${link}\n`).join("")}</head>`)
+  let updated = html
+    .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
+    .replace("</head>", `${extraMeta}${links.map((link) => `  ${link}\n`).join("")}</head>`)
     .replace(bodyPattern, (_, attributes) => {
       if (!/\bclass="/.test(attributes)) return `<body class="${layoutClasses.join(" ")}"${attributes}>`;
       return `<body${attributes.replace(/\bclass="([^"]*)"/, (_, classes) => {
@@ -78,7 +88,14 @@ export function applyBlogLayout(html, relativePath) {
     .replace(headerPattern, blogHeader())
     .replace(mainPattern, `<main class="main" id="blog-main">
     <div class="blog-chrome">${pathLine}${blogTools(section)}</div>
-    `);
+    `)
+    .replace(footerPattern, unifiedFooter)
+    .replace(inlineThemeScriptTagPattern, "")
+    .replace(inlineThemeListenerPattern, "");
+
+  if (!updated.includes(siteUiScript) && updated.includes("</body>")) {
+    updated = updated.replace("</body>", `  ${siteUiScript}\n</body>`);
+  }
 
   if (section === "archives") return updated.replace(repeatedAuthor, "$1$3");
   if (!listing) return updated;

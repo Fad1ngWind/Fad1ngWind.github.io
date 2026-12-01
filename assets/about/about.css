@@ -352,3 +352,40 @@ code { font-family: var(--font-mono); }
   .tech-row { gap: .4rem; }
   .tech-icon { width: clamp(2.2rem, 10.5vw, 3.25rem); height: auto; aspect-ratio: 1; }
 }
+
+[data-theme="dark"] body {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .profile-heading h1 {
+  color: #88abff;
+}
+
+[data-theme="dark"] .profile-heading__byline {
+  color: #9eb2d6;
+}
+
+[data-theme="dark"] .profile-prompt__line {
+  color: #88e1d0;
+}
+
+[data-theme="dark"] .bio-focus {
+  background: #131826;
+}
+
+[data-theme="dark"] .tech-icon--light {
+  background: #232d42;
+}
+
+[data-theme="dark"] .tech-extra code {
+  background: #212b3c;
+  color: var(--text);
+}
+
+[data-theme="dark"] .work-media {
+  background: #212b3c;
+}
+
+[data-theme="dark"] .work-media--diagram {
+  background: #eef2f7;
+}

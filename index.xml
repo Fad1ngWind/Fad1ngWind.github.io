@@ -4,13 +4,13 @@
   <link>https://www.zhr8997.cn/</link>
   <description>Zhanghr 的个人博客</description>
   <language>zh-CN</language>
-  <lastBuildDate>Mon, 30 Nov 2026 15:15:58 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 00:29:41 GMT</lastBuildDate>
   <item>
       <title>从 VLM 到 VLA：具身智能系统中的模型、环境与控制层</title>
       <link>https://www.zhr8997.cn/posts/从-vlm-到-vla-具身智能系统中的模型-环境与控制层/</link>
       <pubDate>Thu, 06 Aug 2026 03:21:18 GMT</pubDate>
       <guid>https://www.zhr8997.cn/posts/从-vlm-到-vla-具身智能系统中的模型-环境与控制层/</guid>
-      <description>梳理 LLM、VLM、VLA、世界模型与具身智能的边界，以及仿真、训练、规划和控制在机器人闭环中的位置。</description>
+      <description>从机器人闭环视角重新梳理 LLM、VLM、VLA、世界模型、仿真与底层控制各自的位置和边界。</description>
     </item>
 <item>
       <title>基于 PINN 和历元间连续性约束的 GNSS/INS 融合定位研究手记</title>
