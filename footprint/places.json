@@ -3905,7 +3905,32 @@
     "lng": 121.1237898,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/cn-poi-5a-122/001.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-122/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-122/002.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-122/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-122/003.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-122/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-122/004.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-122/004.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "cn-poi-5a-110",
@@ -4005,8 +4030,8 @@
     },
     "lat": 28.66433,
     "lng": 121.42418,
-    "note": "",
-    "zhNote": "",
+    "note": "新荣记台州临海总店",
+    "zhNote": "新荣记台州临海总店",
     "photos": [
       {
         "src": "/footprint/photos/cn-331000/001.jpg",
@@ -4029,6 +4054,30 @@
       {
         "src": "/footprint/photos/cn-331000/004.jpg",
         "previewSrc": "/footprint/photos/previews/cn-331000/004.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-331000/005.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/005.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-331000/006.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/006.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-331000/007.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/007.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-331000/008.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/008.jpg",
         "caption": "",
         "zhCaption": ""
       }
