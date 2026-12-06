@@ -5,8 +5,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="robots" content="index, follow">
-  <title>从 VLM 到 VLA：具身智能系统中的模型、环境与控制层 | Zhanghr</title>
-  <meta name="description" content="从机器人闭环视角重新梳理 LLM、VLM、VLA、世界模型、仿真与底层控制各自的位置和边界。">
+  <title>从 VLM 到 VLA 与具身智能系统中的模型、环境和控制层 | Zhanghr</title>
+  <meta name="description" content="从机器人闭环视角梳理 LLM、VLM、VLA、世界模型、仿真环境与底层控制各自的位置和边界。">
   <meta name="author" content="ZHR">
   <link rel="canonical" href="https://www.zhr8997.cn/posts/从-vlm-到-vla-具身智能系统中的模型-环境与控制层/">
   <link crossorigin="anonymous" href="/assets/css/stylesheet.css" rel="preload stylesheet" as="style">
@@ -14,16 +14,16 @@
   <meta name="theme-color" content="#f4f6f9">
   <meta property="og:url" content="https://www.zhr8997.cn/posts/从-vlm-到-vla-具身智能系统中的模型-环境与控制层/">
   <meta property="og:site_name" content="Zhanghr">
-  <meta property="og:title" content="从 VLM 到 VLA：具身智能系统中的模型、环境与控制层">
-  <meta property="og:description" content="从机器人闭环视角重新梳理 LLM、VLM、VLA、世界模型、仿真与底层控制各自的位置和边界。">
+  <meta property="og:title" content="从 VLM 到 VLA 与具身智能系统中的模型、环境和控制层">
+  <meta property="og:description" content="从机器人闭环视角梳理 LLM、VLM、VLA、世界模型、仿真环境与底层控制各自的位置和边界。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://www.zhr8997.cn/assets/homepage/og-card.png">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-08-06T11:21:18+08:00">
   <meta property="article:modified_time" content="2026-08-06T11:21:18+08:00">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="从 VLM 到 VLA：具身智能系统中的模型、环境与控制层">
-  <meta name="twitter:description" content="从机器人闭环视角重新梳理 LLM、VLM、VLA、世界模型、仿真与底层控制各自的位置和边界。">
+  <meta name="twitter:title" content="从 VLM 到 VLA 与具身智能系统中的模型、环境和控制层">
+  <meta name="twitter:description" content="从机器人闭环视角梳理 LLM、VLM、VLA、世界模型、仿真环境与底层控制各自的位置和边界。">
   <meta name="twitter:image" content="https://www.zhr8997.cn/assets/homepage/og-card.png">
   <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/homepage/blog-import.css">
@@ -37,7 +37,7 @@
       document.documentElement.classList.toggle("dark", theme === "dark");
     })();
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 VLM 到 VLA：具身智能系统中的模型、环境与控制层","datePublished":"2026-08-06T11:21:18+08:00","dateModified":"2026-08-06T11:21:18+08:00","author":{"@type":"Person","name":"ZHR"},"mainEntityOfPage":"https://www.zhr8997.cn/posts/从-vlm-到-vla-具身智能系统中的模型-环境与控制层/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 VLM 到 VLA 与具身智能系统中的模型、环境和控制层","datePublished":"2026-08-06T11:21:18+08:00","dateModified":"2026-08-06T11:21:18+08:00","author":{"@type":"Person","name":"ZHR"},"mainEntityOfPage":"https://www.zhr8997.cn/posts/从-vlm-到-vla-具身智能系统中的模型-环境与控制层/"}</script>
   <link rel="stylesheet" href="/assets/landing/fonts/jetbrains-mono.css">
   <link rel="stylesheet" href="/assets/css/blog-readme.css">
 </head>
@@ -63,219 +63,173 @@
     <article class="post-single">
     <header class="post-header">
       <div class="breadcrumbs"><a href="/">首页</a>&nbsp;»&nbsp;<a href="/posts/">博客</a></div>
-      <h1 class="post-title entry-hint-parent">从 VLM 到 VLA：具身智能系统中的模型、环境与控制层</h1>
-      <div class="post-meta"><span title="2026-08-06 11:21:18 +0800 CST">August 6, 2026</span>&nbsp;·&nbsp;<span>15 min</span>&nbsp;·&nbsp;<span>ZHR</span></div>
+      <h1 class="post-title entry-hint-parent">从 VLM 到 VLA 与具身智能系统中的模型、环境和控制层</h1>
+      <div class="post-meta"><span title="2026-08-06 11:21:18 +0800 CST">August 6, 2026</span>&nbsp;·&nbsp;<span>16 min</span>&nbsp;·&nbsp;<span>ZHR</span></div>
     </header>
     <div class="toc">
     <details>
       <summary accesskey="c" title="(Alt + C)"><span class="details">目录</span></summary>
-      <div class="inner"><ul><li class="toc-level-2"><a href="#一-先把机器人的完整闭环摆出来" aria-label="一、先把机器人的完整闭环摆出来">一、先把机器人的完整闭环摆出来</a></li><li class="toc-level-2"><a href="#二-llm-vlm-到-vla-模型是怎么一步步逼近动作的" aria-label="二、LLM、VLM 到 VLA：模型是怎么一步步逼近动作的">二、LLM、VLM 到 VLA：模型是怎么一步步逼近动作的</a></li><li class="toc-level-3"><a href="#1-llm-只看文本-只吐文本" aria-label="1. LLM：只看文本、只吐文本">1. LLM：只看文本、只吐文本</a></li><li class="toc-level-3"><a href="#2-vlm-把视觉画面和语言对齐" aria-label="2. VLM：把视觉画面和语言对齐">2. VLM：把视觉画面和语言对齐</a></li><li class="toc-level-3"><a href="#3-vla-把动作直接拉进同一个输出空间" aria-label="3. VLA：把动作直接拉进同一个输出空间">3. VLA：把动作直接拉进同一个输出空间</a></li><li class="toc-level-2"><a href="#三-具身智能-世界模型与仿真环境" aria-label="三、具身智能、世界模型与仿真环境">三、具身智能、世界模型与仿真环境</a></li><li class="toc-level-3"><a href="#1-具身智能到底指什么" aria-label="1. 具身智能到底指什么">1. 具身智能到底指什么</a></li><li class="toc-level-3"><a href="#2-真实世界与仿真-绕不开的-sim-to-real" aria-label="2. 真实世界与仿真：绕不开的 Sim to Real">2. 真实世界与仿真：绕不开的 Sim to Real</a></li><li class="toc-level-3"><a href="#3-世界模型-先在脑子里推演-动完会怎样" aria-label="3. 世界模型：先在脑子里推演“动完会怎样”">3. 世界模型：先在脑子里推演“动完会怎样”</a></li><li class="toc-level-2"><a href="#四-策略-规划-控制-以及模型是怎么训出来的" aria-label="四、策略、规划、控制，以及模型是怎么训出来的">四、策略、规划、控制，以及模型是怎么训出来的</a></li><li class="toc-level-2"><a href="#五-拿一个具体任务把整条链路串起来" aria-label="五、拿一个具体任务把整条链路串起来">五、拿一个具体任务把整条链路串起来</a></li><li class="toc-level-2"><a href="#六-术语速查表" aria-label="六、术语速查表">六、术语速查表</a></li><li class="toc-level-2"><a href="#参考资料" aria-label="参考资料">参考资料</a></li></ul></div>
+      <div class="inner"><ul><li class="toc-level-2"><a href="#一-机器人的闭环结构" aria-label="一、机器人的闭环结构">一、机器人的闭环结构</a></li><li class="toc-level-2"><a href="#二-从-llm-vlm-到-vla-的演进" aria-label="二、从 LLM、VLM 到 VLA 的演进">二、从 LLM、VLM 到 VLA 的演进</a></li><li class="toc-level-3"><a href="#1-大语言模型-llm" aria-label="1. 大语言模型 LLM">1. 大语言模型 LLM</a></li><li class="toc-level-3"><a href="#2-视觉语言模型-vlm" aria-label="2. 视觉语言模型 VLM">2. 视觉语言模型 VLM</a></li><li class="toc-level-3"><a href="#3-视觉语言动作模型-vla" aria-label="3. 视觉语言动作模型 VLA">3. 视觉语言动作模型 VLA</a></li><li class="toc-level-2"><a href="#三-具身智能-仿真环境与世界模型" aria-label="三、具身智能、仿真环境与世界模型">三、具身智能、仿真环境与世界模型</a></li><li class="toc-level-3"><a href="#1-具身智能的界定" aria-label="1. 具身智能的界定">1. 具身智能的界定</a></li><li class="toc-level-3"><a href="#2-真实环境-仿真环境与-sim-to-real" aria-label="2. 真实环境、仿真环境与 Sim to Real">2. 真实环境、仿真环境与 Sim to Real</a></li><li class="toc-level-3"><a href="#3-世界模型" aria-label="3. 世界模型">3. 世界模型</a></li><li class="toc-level-2"><a href="#四-策略-规划-控制与模型训练路径" aria-label="四、策略、规划、控制与模型训练路径">四、策略、规划、控制与模型训练路径</a></li><li class="toc-level-2"><a href="#五-完整任务的链路拆解" aria-label="五、完整任务的链路拆解">五、完整任务的链路拆解</a></li><li class="toc-level-2"><a href="#六-术语对照表" aria-label="六、术语对照表">六、术语对照表</a></li><li class="toc-level-2"><a href="#参考资料" aria-label="参考资料">参考资料</a></li></ul></div>
     </details>
   </div>
-    <div class="post-content"><p>这段时间开始往具身智能和机器人导航方向看论文，刚上手最头疼的其实不是某篇论文里的公式，而是满屏的缩写经常被混在同一段话里讲：LLM、VLM、VLA、World Model、Embodied AI、Sim-to-Real……看起来都在说“让机器人更聪明”，但它们根本不在同一个层级上。</p>
-<p>以前做小车、视觉追踪、电调和 GNSS/INS 融合定位时，系统分层其实是很直观的：传感器拿数据、算法算状态、控制器出执行量。现在换到具身智能这边，思路其实一样。读一篇新论文时，与其盯着名字里带不带“VLA”或“世界模型”，不如直接盯住四件事：<strong>输入喂了什么、输出吐了什么、输出怎么落到真实执行器上、动作做完之后还会不会继续看反馈</strong>。这篇笔记就是按这个思路，把整条链路重新理顺一遍。</p>
-<h2 id="一-先把机器人的完整闭环摆出来">一、先把机器人的完整闭环摆出来<a hidden class="anchor" aria-hidden="true" href="#一-先把机器人的完整闭环摆出来">#</a></h2>
-<p>只要机器人要在一个会变化的环境里干活，开环基本跑不通——相机有标定误差，桌面上的杯子可能被碰偏，夹爪抓下去也可能打滑。所以具身系统的底子一定是一个持续运行的<strong>感知—决策—行动闭环</strong>：看一眼环境，想清楚下一步怎么动，把指令发给电机，动完再看一眼结果，不对就纠偏。</p>
+    <div class="post-content"><p>近两年具身智能领域很热门，阅读论文与技术资料时经常会同时碰到 LLM、VLM、VLA、World Model、Embodied AI 以及 Sim-to-Real 种种缩写概念。</p>
+<h2 id="一-机器人的闭环结构">一、机器人的闭环结构<a hidden class="anchor" aria-hidden="true" href="#一-机器人的闭环结构">#</a></h2>
+<p>在动态物理环境中工作的机器人很难依靠开环指令稳定运行。相机存在标定误差，桌面物体可能发生位移，夹爪在接触目标时也可能打滑。工程上能够持续运转的具身系统通常都建立在感知、决策与行动构成的闭环之上。系统先读取当前环境状态，再生成下一步指令并送往执行机构，动作完成后继续观测实际结果，出现偏差时及时修正。</p>
 <p><img loading="lazy" decoding="async" src="/assets/blog/%E4%BB%8E-vlm-%E5%88%B0-vla-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E7%B3%BB%E7%BB%9F%E4%B8%AD%E7%9A%84%E6%A8%A1%E5%9E%8B-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%8E%A7%E5%88%B6%E5%B1%82/assets/embodied-loop.svg" alt="具身智能的感知—决策—行动闭环"></p>
-<p>按工程落地的习惯，这一圈通常可以拆成六层：</p>
-<ol>
-<li><strong>传感层</strong>：RGB 图像、深度图、点云，加上机器人本体自己的关节角、末端位姿、力觉和触觉。</li>
-<li><strong>感知与理解层</strong>：搞清楚画面里有什么物体、空间位置在哪、哪里能抓、当前这一步算不算完成。</li>
-<li><strong>任务规划层</strong>：把一句人话（比如“把红杯子放到托盘里”）拆成一串子步骤和先后顺序。</li>
-<li><strong>策略层（Policy）</strong>：结合当前观测和任务目标，决定这一拍具体出什么动作（或接下来一小段动作序列）。</li>
-<li><strong>运动规划与底层控制层</strong>：处理避障、逆运动学、轨迹平滑，再由高频控制器把目标位置、速度或力矩稳稳跟踪住。</li>
-<li><strong>执行反馈层</strong>：确认到底抓稳没有、有没有撞到，失败了就重试或重规划。</li>
-</ol>
-<p>把这张图摆在桌面上，后面所有名词就都能对号入座了。<mark>VLA 只是策略层里的一类模型，它从来不是整套机器人系统的同义词。</mark></p>
-<h2 id="二-llm-vlm-到-vla-模型是怎么一步步逼近动作的">二、LLM、VLM 到 VLA：模型是怎么一步步逼近动作的<a hidden class="anchor" aria-hidden="true" href="#二-llm-vlm-到-vla-模型是怎么一步步逼近动作的">#</a></h2>
-<p>这三个词经常连着出现，其实正好对应了模型能力往物理世界靠近的三级台阶。</p>
-<h3 id="1-llm-只看文本-只吐文本">1. LLM：只看文本、只吐文本<a hidden class="anchor" aria-hidden="true" href="#1-llm-只看文本-只吐文本">#</a></h3>
-<p>LLM（Large Language Model，大语言模型）本质上是在海量文本里学序列的条件概率，目前主流都是 Transformer 架构，核心接口很干净：</p>
+<p>按照常见工程分层，这一闭环可以拆为六个部分。传感层负责获取 RGB 图像、深度图、点云以及机器人本体的关节角、末端位姿、力觉和触觉信号。感知与理解层从原始观测中提取语义和几何信息，判断画面中存在哪些物体、它们位于什么空间坐标、哪些区域适合抓取以及当前子步骤是否完成。任务规划层把自然语言目标拆解为具有先后顺序的子任务。策略层综合当前观测、历史状态与任务目标，给出下一时刻应当执行的动作或短时动作序列。运动规划与底层控制层处理避障、逆运动学求解和轨迹平滑，再通过高频闭环控制器准确跟踪目标位置、速度或力矩。执行反馈层持续监测抓取稳定性与碰撞状态，必要时触发重试或重新规划。</p>
+<p>放在这套分层结构里看，VLA 只是策略层中的一类模型。</p>
+<h2 id="二-从-llm-vlm-到-vla-的演进">二、从 LLM、VLM 到 VLA 的演进<a hidden class="anchor" aria-hidden="true" href="#二-从-llm-vlm-到-vla-的演进">#</a></h2>
+<p>这三个缩写经常被放在一起讨论，分别对应模型向物理世界执行链路靠近的三个阶段。</p>
+<h3 id="1-大语言模型-llm">1. 大语言模型 LLM<a hidden class="anchor" aria-hidden="true" href="#1-大语言模型-llm">#</a></h3>
+<p>大语言模型简称 LLM，Large Language Model。这类模型大多基于 Transformer 架构，在大规模文本语料上学习词元序列的条件概率分布。</p>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mrel mtight">:</span><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mrel mtight">:</span><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
 
 
 
-<p>从 Transformer 奠定注意力架构，到 GPT-3 展现出规模放大后的少样本能力，LLM 很擅长做常识推理、代码生成和任务拆解。放到机器人里，它可以帮你把复杂指令拆成高层步骤，或者调外部 API。</p>
-<p>但问题也很现实：普通 LLM 既看不见摄像头画面，也不知道机械臂现在关节弯到多少度，更不可能凭空算出满足动力学约束的轨迹。<mark>从“说出下一步该抓杯子”到“机械臂真的把杯子拿起来”，中间还隔着感知落地、状态估计和底层控制一整段路。</mark></p>
-<blockquote>
-<p><strong>顺带区分一下 MLLM 和 LMM</strong></p>
-<p>论文和开源项目里经常把 MLLM（Multimodal Large Language Model）和 LMM（Large Multimodal Model）混着用。硬要分的话，MLLM 更强调“以语言模型为主干，把图像、视频、音频接进来”，LMM 口径更宽一些。看论文时别纠结缩写，直接翻到方法章节看输入输出张量和训练 loss 就行。</p>
-</blockquote>
-<h3 id="2-vlm-把视觉画面和语言对齐">2. VLM：把视觉画面和语言对齐<a hidden class="anchor" aria-hidden="true" href="#2-vlm-把视觉画面和语言对齐">#</a></h3>
-<p>VLM（Vision-Language Model，视觉语言模型）干的事情是把图像/视频和文本放在一起处理，让语言能直接“指着画面说话”：</p>
+<p>从 Transformer 建立自注意力结构，到 GPT-3 展示参数规模增长带来的少样本泛化能力，LLM 在常识推理、代码生成和任务拆解方面已经相当成熟。接入机器人系统后，它能够把复杂的人类指令拆成高层步骤，也可以调用外部函数接口。</p>
+<p>局限也很明显，纯文本 LLM 无法直接读取相机图像，也不能掌握机械臂实时的关节角度与力学约束，自然无法独立生成满足动力学条件的运动轨迹。从输出文字形式的下一步操作，到机械臂在真实空间中稳定抓起物体，中间仍然需要感知定位、状态估计和底层控制协同完成。</p>
+<p>在阅读论文时还会经常看到 MLLM 和 LMM 两个缩写，分别对应 Multimodal Large Language Model 与 Large Multimodal Model。两者在文献中经常混用。MLLM 更强调以语言模型为主干再接入图像、视频或音频编码器，LMM 的涵盖范围更宽一些。判断一篇论文的模型定位时，直接看看方法章节里的输入输出张量定义和损失函数就好了。</p>
+<h3 id="2-视觉语言模型-vlm">2. 视觉语言模型 VLM<a hidden class="anchor" aria-hidden="true" href="#2-视觉语言模型-vlm">#</a></h3>
+<p>视觉语言模型简称 VLM，英文全称为 Vision-Language Model。核心工作是联合处理视觉观测与自然语言，使文本语义能够与具体图像或视频内容建立对应关系。</p>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">图像或视频</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">文本</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">文本、类别、坐标或跨模态特征</span></span></span></span></span></span></div>
 
 
 
-<p>注意 VLM 的输出不一定全是自然语言。像 CLIP 靠图文对比学习对齐特征空间，非常适合开放词汇检索和分类；带生成头的 VLM 可以做图像描述、视觉问答、OCR 和目标定位。PaLM-E 更进一步，把视觉和连续状态编码塞进了语言模型里，能直接做具身场景下的高层规划——但它在定位上依然属于具身多模态语言模型，输出的是规划和语义决策，还不是直接喂给执行器的低层动作。</p>
-<p>对机器人来说，VLM 解决的是“看懂并对应上任务”。只要它吐出来的还是文字步骤、目标框或者 2D/3D 坐标，后面就依然得接专门的抓取策略、运动规划和控制模块。</p>
-<h3 id="3-vla-把动作直接拉进同一个输出空间">3. VLA：把动作直接拉进同一个输出空间<a hidden class="anchor" aria-hidden="true" href="#3-vla-把动作直接拉进同一个输出空间">#</a></h3>
-<p>VLA（Vision-Language-Action Model，视觉语言动作模型）跨出了最关键的一步：不再停留在“描述该怎么做”，而是用视觉、语言和真实机器人轨迹数据一起训练，直接输出动作。</p>
+<p>VLM 的输出形式并不局限于自然语言文本。以 CLIP 为代表的模型通过图文对比学习对齐视觉与语言特征空间，常用于开放词汇检索和目标分类。带有语言生成头的 VLM 则能够完成图像描述、视觉问答、文字识别以及目标检测定位。PaLM-E 进一步将视觉编码和连续状态向量引入语言模型，能够在具身场景下完成高层规划，但它的输出仍然是语义层面的规划决策，还不能直接驱动执行器。</p>
+<p>在机器人链路中，VLM 解决的是理解当前场景并将其与任务指令关联起来的问题。只要模型输出仍停留在文字步骤、二维检测框或三维目标坐标，后续就必须衔接专门的抓取策略、运动规划和控制模块。</p>
+<h3 id="3-视觉语言动作模型-vla">3. 视觉语言动作模型 VLA<a hidden class="anchor" aria-hidden="true" href="#3-视觉语言动作模型-vla">#</a></h3>
+<p>视觉语言动作模型简称 VLA，英文全称为 Vision-Language-Action Model。它在 VLM 的基础上引入了真实的机器人轨迹数据，将视觉观测、语言指令、本体状态与可执行动作纳入同一套模型进行联合训练。</p>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">视觉观测</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">语言任务</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">机器人状态或历史</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">动作或动作序列</span></span></span></span></span></span></div>
 
 
 
 <p><img loading="lazy" decoding="async" src="/assets/blog/%E4%BB%8E-vlm-%E5%88%B0-vla-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E7%B3%BB%E7%BB%9F%E4%B8%AD%E7%9A%84%E6%A8%A1%E5%9E%8B-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%8E%A7%E5%88%B6%E5%B1%82/assets/vlm-vla-boundary.svg" alt="VLM 与 VLA 的输入输出边界"></p>
-<p>RT-2 是很典型的思路：把连续的机器人动作离散化成 token，塞进和文本一样的词表里联合微调，让网络在保留互联网图文知识的同时学会输出动作。后面的 OpenVLA 基于视觉编码器和 Llama 2（7B），在 Open X-Embodiment 的 97 万条真实机器人轨迹上训练，同样预测离散动作（如末端位姿增量、旋转和夹爪开合）。</p>
-<p>不过，离散动作 token 只是 VLA 的一种做法。用扩散模型生成连续动作分布，或者一次吐出未来多步的动作块（action chunk），只要是把视觉、语言条件和可执行动作放在同一套策略里学出来，都算 VLA。</p>
-<p>这里最容易被宣传带偏的一点是：<strong>VLA 输出了动作，不代表它能直接驱动电机</strong>。做过硬件控制都很清楚，策略模型输出的一般是几赫兹到几十赫兹的末端增量或目标关节位姿，真要上机，后面还得老老实实过一遍反归一化、坐标系转换、可达性与碰撞检查、速度/力矩限幅、急停保护，再交给几百赫兹甚至上千赫兹的底层控制器去跟踪。</p>
-<h2 id="三-具身智能-世界模型与仿真环境">三、具身智能、世界模型与仿真环境<a hidden class="anchor" aria-hidden="true" href="#三-具身智能-世界模型与仿真环境">#</a></h2>
-<p>把模型层理清之后，另外三个高频词——具身智能、仿真、世界模型——其实分别讲的是<strong>研究对象</strong>、<strong>运行场地</strong>和<strong>环境动力学建模</strong>。</p>
-<h3 id="1-具身智能到底指什么">1. 具身智能到底指什么<a hidden class="anchor" aria-hidden="true" href="#1-具身智能到底指什么">#</a></h3>
-<p>具身智能（Embodied AI）不是某一个网络结构，而是一类问题定义：智能体拥有可感知、可行动的身体，在环境里持续交互，而且上一步动作的结果会直接改变下一步看到的观测。</p>
-<p>这里有三个很容易被误解的边界：</p>
-<ul>
-<li><strong>不等于人形机器人</strong>：机械臂、轮式小车、四足、无人机，甚至仿真里的虚拟载体，都可以是具身系统。论文里常说的 <code>embodiment</code>，指的就是这套身体形态以及它带来的传感器配置、自由度和动力学边界。</li>
-<li><strong>有物理身体也不一定算具身智能</strong>：工厂里按写死示教轨迹重复点焊的机械臂，确实有身体，但如果它不根据环境变化做感知闭环，一般不算具身智能。</li>
-<li><strong>不要求全链路都是神经网络</strong>：学习模型负责语义理解或复杂操作策略，传统状态估计、运动学规划和 PID/阻抗控制守住精度与安全，两者配合往往比硬凑“纯端到端”靠谱得多。</li>
-</ul>
-<h3 id="2-真实世界与仿真-绕不开的-sim-to-real">2. 真实世界与仿真：绕不开的 Sim-to-Real<a hidden class="anchor" aria-hidden="true" href="#2-真实世界与仿真-绕不开的-sim-to-real">#</a></h3>
-<p>真机采集和真机测试最真实，但代价也摆在明面上：传感器噪声、光照变化、标定漂移、接触摩擦、线缆拉扯、通信延迟、机械磨损全会一起涌上来；每次跑挂了还得人工复位，稍不注意还会撞坏硬件。</p>
-<p>仿真环境（物理引擎 + 渲染器 + 任务逻辑）正好把这些痛点反过来：能并行跑大量交互，内部状态直接可读，一键 reset，也能放心试各种危险动作。常见的 MuJoCo、Isaac Sim、Gazebo、PyBullet、Habitat、ManiSkill 各有侧重，物理精度、渲染真实度和吞吐速度差别不小。</p>
+<p>RT-2 给出了一条代表性的实现路径。它将连续的机器人控制量离散化为动作词元，与文本词元共享同一词表并联合微调，让模型在保留互联网图文知识的同时学会输出机器人动作。随后的 OpenVLA 以视觉编码器和 7B 规模的 Llama 2 为基础，在 Open X-Embodiment 数据集的 97 万条真实机器人轨迹上训练，同样以离散动作形式预测末端位姿增量、旋转量与夹爪开合状态。</p>
+<p>离散动作词元只是 VLA 的一种建模方式。使用扩散模型生成连续动作分布，或者单次前向推理输出未来多步动作块，只要模型能够在视觉和语言条件下直接输出对齐机器人动作空间的指令，都属于 VLA 范畴。</p>
+<p>工程部署时需要明确一个边界。VLA 输出动作并不意味着它可以直接驱动电机。策略网络的输出频率通常只有几赫兹到几十赫兹，内容多为末端位姿增量或目标关节角。这些指令进入真机之前，仍需经过反归一化、坐标系变换、可达性与碰撞检查、速度与力矩限幅以及急停安全保护，最后交由几百赫兹甚至上千赫兹的底层控制器执行闭环跟踪。</p>
+<h2 id="三-具身智能-仿真环境与世界模型">三、具身智能、仿真环境与世界模型<a hidden class="anchor" aria-hidden="true" href="#三-具身智能-仿真环境与世界模型">#</a></h2>
+<p>模型层理顺之后，具身智能、仿真环境与世界模型这三个高频概念也更容易归位。它们分别对应研究对象、实验场地与环境动力学建模。</p>
+<h3 id="1-具身智能的界定">1. 具身智能的界定<a hidden class="anchor" aria-hidden="true" href="#1-具身智能的界定">#</a></h3>
+<p>具身智能英文称为 Embodied AI，它并不是某一种特定的神经网络架构，而是一类问题定义。智能体拥有能够感知环境并施加物理作用的身体形态，在环境中持续交互，且前一步动作产生的结果会直接改变下一步接收到的观测。</p>
+<p>实际讨论中常有三个边界容易混淆。第一，具身智能不限于人形机器人。固定机械臂、轮式移动平台、四足机器人、无人机乃至仿真器中的虚拟载体，都可以作为具身载体。文献中常提到的 embodiment 一词，指的正是这套身体形态以及由此决定的传感器配置、自由度和动力学约束。第二，拥有物理实体并不自动构成具身智能。工厂里沿固定示教路径重复点焊的机械臂虽然具备机械结构，但如果不依赖环境感知进行闭环调整，通常不归入具身智能研究范围。第三，具身系统并不排斥传统算法。学习模型擅长处理语义理解与复杂操作策略，传统状态估计、运动学规划以及 PID 和阻抗控制负责守住精度与安全下限，两者结合往往比强行追求单一端到端网络更稳健。</p>
+<h3 id="2-真实环境-仿真环境与-sim-to-real">2. 真实环境、仿真环境与 Sim-to-Real<a hidden class="anchor" aria-hidden="true" href="#2-真实环境-仿真环境与-sim-to-real">#</a></h3>
+<p>在真实机器人上采集数据和开展评测最贴近实际部署条件，但工程成本很高。传感器噪声、光照变化、标定漂移、接触摩擦、线缆牵拉、通信延迟与机械磨损会同时出现。每次任务失败都需要人工复位，控制异常还可能造成硬件损坏。</p>
+<p>仿真环境由物理引擎、渲染器与任务逻辑组成，能够缓解这些限制。研究者可以并行运行大量交互实例，直接读取精确的内部状态，随时重置场景，也能够低成本测试高风险动作。常用的 MuJoCo、Isaac Sim、Gazebo、PyBullet、Habitat 与 ManiSkill 各有侧重，在接触物理精度、渲染真实感和并行吞吐速度上差异明显。</p>
 <p><img loading="lazy" decoding="async" src="/assets/blog/%E4%BB%8E-vlm-%E5%88%B0-vla-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E7%B3%BB%E7%BB%9F%E4%B8%AD%E7%9A%84%E6%A8%A1%E5%9E%8B-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%8E%A7%E5%88%B6%E5%B1%82/assets/mujoco-body-geom-site.png" alt="MuJoCo 中的 body、geom 与 site 元素"></p>
-<p>但仿真终究是对现实的近似。刚体假设、简化摩擦、干净的理想相机图像，和真机一碰面就会暴露出 <strong>Sim-to-Real gap</strong>（仿真到现实差距）。工程上缩小这段差距，常见就是几板斧组合着用：</p>
-<ul>
-<li><strong>系统辨识</strong>：先实测真机的质量、惯量、摩擦系数、通信延迟和执行器响应，把仿真参数调近真机。</li>
-<li><strong>域随机化（Domain Randomization）</strong>：训练时故意把光照、纹理、相机位姿、物理参数和物体摆放随机抖动起来，逼着策略别死记某一套仿真条件。早期域随机化论文甚至做到只用随机纹理仿真图训定位模型、直接迁到真机抓取。</li>
-<li><strong>域适配与真机微调</strong>：先在仿真里把基础动作学出来，再用少量真机轨迹微调，或者干脆把仿真数据、真机数据和生成数据混在一起训。</li>
-</ul>
+<p>仿真对现实世界始终是一种近似。刚体假设、简化摩擦模型以及过于理想的渲染图像，在迁移到真机时会暴露出仿真到现实的差距，即 Sim-to-Real gap。工程上常用的缩小差距手段主要有三类。第一类是系统辨识，通过实测真机的质量、惯量、摩擦系数、通信延迟与执行器响应特性，让仿真参数尽量贴近真实硬件。第二类是域随机化，英文为 Domain Randomization，在训练阶段主动随机扰动光照、纹理、相机位姿、物理参数与物体初始摆放，迫使策略学到对环境变化更稳健的表征。早期域随机化工作已经证明，仅依靠随机纹理仿真图像训练的定位模型也能迁移到真机抓取任务。第三类是域适配与真机微调，先在仿真环境中学习基础操作技能，再采集少量真机轨迹进行微调，或者将仿真数据、真机数据与合成数据混合训练。</p>
 <p><img loading="lazy" decoding="async" src="/assets/blog/%E4%BB%8E-vlm-%E5%88%B0-vla-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E7%B3%BB%E7%BB%9F%E4%B8%AD%E7%9A%84%E6%A8%A1%E5%9E%8B-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%8E%A7%E5%88%B6%E5%B1%82/assets/mujoco-procedural-terrain.png" alt="MuJoCo 中的程序化地形生成"></p>
-<p><em>MuJoCo 中的程序化地形生成示例</em></p>
-<p>需要清醒的一点是，域随机化很好用，但不代表仿真数据堆够了就能彻底甩开真机。一旦任务碰到丰富接触、柔性物体、精密装配或长时间稳定运行，真机标定、真机数据和实机验证依然省不掉。</p>
-<h3 id="3-世界模型-先在脑子里推演-动完会怎样">3. 世界模型：先在脑子里推演“动完会怎样”<a hidden class="anchor" aria-hidden="true" href="#3-世界模型-先在脑子里推演-动完会怎样">#</a></h3>
-<p>世界模型（World Model）干的活和策略正好互补：策略回答“现在该做什么动作”，世界模型回答“如果我做了这个动作，下一刻环境会变成什么样”。写成概率形式很直观：</p>
+<p>域随机化和大规模仿真训练能显著降低开发成本，但无法完全替代真机验证。当任务涉及复杂接触、柔性物体操作、精密装配或长时间稳定运行时，真机标定、真实交互数据与实机测试仍然是决定上限的关键环节。</p>
+<h3 id="3-世界模型">3. 世界模型<a hidden class="anchor" aria-hidden="true" href="#3-世界模型">#</a></h3>
+<p>世界模型英文称为 World Model，它与策略模型形成互补关系。策略决定在当前状态下应当采取什么动作，世界模型则预测执行该动作之后环境会如何演变。写成条件概率形式为：</p>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
 
 
 
-<p>也就是给定当前状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 和动作 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，去预测下一状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span>、奖励 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 和任务是否终止 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。图像维度太高时，一般会先把观测压进潜在空间再做时序预测——Ha 和 Schmidhuber 的 World Models 就是“视觉压缩 + 动态预测 + 控制器”三段式，后来的 DreamerV3 则直接在学出来的潜在世界模型里“想象”轨迹并改进策略。</p>
-<p>在机器人系统里，世界模型通常有几种用法：执行前先模拟几条候选动作挑安全的（类似模型预测控制）、在潜在空间里造虚拟交互轨迹省真机损耗、提前预警碰撞和失败，或者帮策略补全被遮挡的状态。</p>
-<p>有一点值得单拎出来：<strong>能生成逼真视频的模型，不自动等于机器人世界模型</strong>。画面看着像真的，物理接触和动作因果却经常瞎编；只有当它能在<strong>动作条件</strong>下给出对决策有用的状态演化预测，叫它世界模型才名副其实。</p>
-<h2 id="四-策略-规划-控制-以及模型是怎么训出来的">四、策略、规划、控制，以及模型是怎么训出来的<a hidden class="anchor" aria-hidden="true" href="#四-策略-规划-控制-以及模型是怎么训出来的">#</a></h2>
-<p>行动相关的三个词——策略（Policy）、规划（Planning）、控制（Control）——听着像同义词，其实按<strong>时间尺度和约束类型</strong>一划就非常清楚：</p>
-<ul>
-<li><strong>策略（Policy）</strong>：回答“当前观测 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6757em;vertical-align:-0.2452em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2952em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">≤</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2452em;"><span></span></span></span></span></span></span></span></span></span> 和目标 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> 下出什么动作”，即 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2952em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">≤</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2452em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mclose">)</span></span></span></span>。RT-1、Diffusion Policy、VLA 都属于这一层。</li>
-<li><strong>规划（Planning）</strong>：分成两块。<strong>任务规划</strong>管“先做什么后做什么”（比如 SayCan 把语言模型和技能可行性价值函数结合起来选技能）；<strong>运动规划</strong>管“身体怎么绕开障碍、不超关节限位地从 A 移到 B”，输出无碰撞路径或轨迹。</li>
-<li><strong>控制（Control）</strong>：最高频的一层，盯着目标位置、速度、轨迹或接触力做闭环跟踪（位置环、速度环、阻抗/力矩控制）。</li>
-</ul>
-<p>至于这些模型平时是怎么训出来的，主线大概有这么几条：</p>
-<ol>
-<li><strong>多模态预训练</strong>：先在互联网图文和视频上把通用语义和视觉表征打牢（如 CLIP、各类 VLM），但网页数据里没有机器人动作，解决不了“手怎么动”。</li>
-<li><strong>模仿学习 / 行为克隆（BC）</strong>：收集专家示教（遥操作、示教器或传统规划器跑出来的轨迹），直接监督学习“看到什么就做什么”。上手最快，但有个经典坑叫<strong>分布偏移（covariate shift）</strong>——训练时看到的都是专家走得稳稳的状态，真机部署时模型自己出一点小偏差，就会滑进训练集里没见过的状态然后越偏越远。DAgger 的思路就是边跑当前策略边请专家在偏离状态上补标注，工程上也常靠加噪、采集失败恢复轨迹来兜底。</li>
-<li><strong>强化学习（RL）</strong>：不手把手教动作，只给奖励函数让智能体在交互里自己试错优化。适合难以逐帧示范的任务，但在真机上跑探索太危险、样本效率又低，所以很多工作先在仿真或世界模型里训。</li>
-<li><strong>离线学习与协同微调</strong>：离线模仿/离线 RL 只吃提前存好的数据集，安全且好复用，但最怕遇到数据覆盖之外的状态（OOD）胡乱输出；RT-2、OpenVLA 这类协同微调，则是把图文数据和机器人轨迹混着训，尽量避免学会了动作却把原本的语言视觉泛化能力忘光。</li>
-<li><strong>跨本体对齐与轻量化部署</strong>：不同机械臂自由度、相机安装位、坐标系和动作范围全不一样，不能硬拼数据集。Open X-Embodiment 把 22 种机器人数据整理成统一格式（配 RT-X），核心工作就是坐标约定统一、动作归一化、时间对齐和机器人形态条件化。落到自己手头的设备时，一般还需要采集少量任务数据做微调（全量或 LoRA），再配合量化压低显存和推理延迟——顺带提一句，真要商用或开源二次发布时，代码、基础模型权重和数据集的许可证得拆开核对，不能只看 GitHub 仓库的 LICENSE。</li>
-</ol>
-<blockquote>
-<p><strong>笔记｜读论文时最容易混掉的几个点</strong></p>
-<ul>
-<li><strong>VLM 能把操作步骤说得头头是道 ≠ 它是 VLA</strong>：输出自然语言描述和输出对齐机器人动作空间的指令，中间差着整套执行接口。</li>
-<li><strong>端到端 ≠ 干掉底层控制器</strong>：端到端通常指从观测直接映射到高层动作策略，电机驱动、实时跟踪、限幅和急停保护依然离不开底层控制层。</li>
-<li><strong>真实世界数据 ≠ 拿来就能直接训的原始数据</strong>：真机采回来同样要做时间同步、标定、清洗、切片、动作归一化和异常轨迹剔除（这点之前做 GNSS/INS 数据对齐时深有体会）。</li>
-<li><strong>参数更大 ≠ 机器人泛化一定更强</strong>：动作数据覆盖面、标注质量、控制频率、相机视角和本体差异，任何一环短板都会直接把上限卡死。</li>
-</ul>
-</blockquote>
-<h2 id="五-拿一个具体任务把整条链路串起来">五、拿一个具体任务把整条链路串起来<a hidden class="anchor" aria-hidden="true" href="#五-拿一个具体任务把整条链路串起来">#</a></h2>
-<p>假设现在要让桌面机械臂**“把红色杯子放到托盘里”**，整套系统跑起来大致会经过这几棒：</p>
-<ol>
-<li><strong>解析任务</strong>：读懂目标物体（红杯子）、目标位置（托盘）和完成条件。</li>
-<li><strong>读传感器</strong>：同步拿 RGB/深度图、关节角和夹爪状态。</li>
-<li><strong>场景理解与定位</strong>：VLM 或感知模块找出红杯子、托盘和周围障碍物，并把语言里的“红杯子”落到图像区域和三维坐标上。</li>
-<li><strong>规划与动作生成</strong>：拆出接近、预抓取、闭合夹爪、抬升、移动、放置、撤离等阶段；由 VLA 或专用策略按当前画面输出末端增量或动作块。</li>
-<li><strong>安全校验与底层控制</strong>：运动规划与安全层检查碰撞、关节范围和速度上限，底层控制器高频跟踪轨迹并处理接触力反馈。</li>
-<li><strong>闭环纠偏与完成判定</strong>：持续看杯子有没有抓滑、托盘有没有被碰移位，放稳才算结束，失败就触发重试或重规划。</li>
-</ol>
-<p>对照前面的分层看就很直观：<strong>VLM</strong> 主要干第 3 步的场景理解与高层规划，<strong>VLA</strong> 把第 3、4 步的一部分合成了一个策略模型，<strong>世界模型</strong>可以在第 4、5 步之间提前推演动作后果。但不管模型端到端包了多少层，真机跑起来时，第 5、6 步的约束、控制和闭环反馈一步都省不了。</p>
-<h2 id="六-术语速查表">六、术语速查表<a hidden class="anchor" aria-hidden="true" href="#六-术语速查表">#</a></h2>
+<p>给定当前状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 与动作 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，模型预测下一时刻状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span>、即时奖励 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 以及任务是否终止 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。当原始图像观测维度过高时，通常会先把图像压缩到低维潜在空间，再在潜在空间里进行时序动力学预测。Ha 和 Schmidhuber 提出的 World Models 采用了视觉压缩、动态预测与控制器三段结构，后来的 DreamerV3 则在学到的潜在世界模型内部推演轨迹并直接优化策略。</p>
+<p>在机器人系统中，世界模型主要承担几类作用。它可以在实际执行前推演多条候选动作轨迹以筛选更安全的方案，类似于模型预测控制的思路，也可以在潜在空间中生成虚拟交互数据以减少真机损耗，还能用于碰撞预警、失败检测以及遮挡条件下的状态补全。</p>
+<p>这里需要把世界模型与通用视频生成模型区分开。能够合成逼真画面的视频模型并不自动具备机器人世界模型的能力。许多视频模型在物理接触和动作因果上并不一致。只有当模型能够以机器人动作为条件，给出准确且服务于决策的状态演化预测，它才真正承担了世界模型的职责。</p>
+<h2 id="四-策略-规划-控制与模型训练路径">四、策略、规划、控制与模型训练路径<a hidden class="anchor" aria-hidden="true" href="#四-策略-规划-控制与模型训练路径">#</a></h2>
+<p>与行动执行相关的三个术语，策略、规划与控制，在时间尺度和约束类型上有明确区分。策略英文为 Policy，回答在给定观测历史 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6757em;vertical-align:-0.2452em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2952em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">≤</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2452em;"><span></span></span></span></span></span></span></span></span></span> 和任务目标 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> 时应当输出什么动作，记为 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2952em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">≤</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2452em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mclose">)</span></span></span></span>。RT-1、Diffusion Policy 和各类 VLA 都位于这一层。规划英文为 Planning，内部又分为任务规划与运动规划两部分。任务规划决定子步骤的先后顺序，例如 SayCan 将语言模型与技能可行性价值函数结合起来选择当前可执行技能。运动规划则负责在避开障碍且满足关节限位的前提下，求解从起点到终点的无碰撞路径或轨迹。控制英文为 Control，是整个系统中运行频率最高的一层，负责围绕目标位置、速度、轨迹或接触力开展高频闭环跟踪，涵盖位置环、速度环以及阻抗和力矩控制。</p>
+<p>从训练范式来看，当前具身模型的构建主要沿五条技术脉络展开。</p>
+<p>第一是多模态预训练。模型先在大规模互联网图文和视频数据上学习通用的视觉与语义表征，例如 CLIP 以及各类 VLM。这一阶段能够打好开放世界认知基础，但互联网语料中缺乏机器人动作标注，无法直接赋予模型操作能力。</p>
+<p>第二是模仿学习与行为克隆。采集遥操作、示教器或传统规划器生成的专家轨迹后，通过监督学习直接拟合观测到动作的映射。这条路线实现门槛最低，但存在典型的分布偏移问题，英文称为 covariate shift。训练集中几乎全是专家正常执行的状态，真机部署时模型一旦产生微小误差，就会偏离训练集覆盖的状态分布，进而导致误差不断放大。DAgger 方法通过在策略运行过程中引入专家在线纠正来缓解这一问题，工程实践中也常借助状态加噪和专门采集失败恢复轨迹来增强鲁棒性。</p>
+<p>第三是强化学习。强化学习不依赖逐帧专家示教，而是通过奖励函数驱动智能体在环境交互中自主试错并优化策略。它适合难以手动示范的复杂控制任务，但直接在真机上探索存在安全隐患且样本效率偏低，因此大量工作选择先在仿真环境或世界模型中完成训练，再向真机迁移。</p>
+<p>第四是离线学习与协同微调。离线模仿与离线强化学习完全利用预先收集的数据集训练策略，避免了在线探索风险且便于数据复用，但在面对数据集未覆盖的分布外状态时容易输出不可靠动作。RT-2 与 OpenVLA 采用的协同微调则将通用图文数据与机器人轨迹数据混合训练，防止模型在学习动作映射的过程中丢失原有的视觉和语言泛化能力。</p>
+<p>第五是跨本体对齐与部署适配。不同机器人在自由度、相机安装位置、坐标系定义和动作幅值范围上差异很大，原始数据不能直接拼接。Open X-Embodiment 项目整合了 22 种机器人的轨迹数据并推出 RT-X 模型，核心基础工作正是统一坐标约定、规范动作归一化方式、对齐时间基准以及引入本体形态条件。将这些通用模型落到具体设备上时，通常仍需采集少量目标任务数据进行全量微调或 LoRA 微调，并结合量化手段降低显存占用与推理延迟。在开源二次开发或商业部署前，还需要分别核对代码仓库、基础模型权重与训练数据集的许可证条款，避免遗漏合规边界。</p>
+<p>结合这几条脉络，阅读具身智能论文时有四点事实需要始终保持清醒。第一，VLM 能够把操作步骤描述得很完整，并不代表它就是 VLA，自然语言描述和对齐机器人动作空间的执行接口之间仍隔着完整的控制转换。第二，端到端策略并不是取消底层控制器，它通常只是将观测直接映射到高层动作指令，电机驱动、高频跟踪、限幅和急停保护依然离不开底层控制层。第三，真实世界采集回来的数据并不能直接送入训练，同样必须经过时间同步、标定、清洗、切片、动作归一化和异常轨迹剔除。第四，模型参数量增大并不保证机器人泛化能力同步提升，动作数据覆盖度、标注质量、控制频率、相机视角和本体差异中任何一环存在短板，都会直接限制最终效果。</p>
+<h2 id="五-完整任务的链路拆解">五、完整任务的链路拆解<a hidden class="anchor" aria-hidden="true" href="#五-完整任务的链路拆解">#</a></h2>
+<p>以桌面机械臂将红色杯子放到托盘中这一具体任务为例，整套系统运行时会依次经过六个环节。</p>
+<p>系统首先解析用户指令，明确目标物体为红色杯子、目标位置为托盘以及放置稳妥的完成条件。接着传感器层同步采集 RGB 图像、深度图、关节角和夹爪状态。第三步由 VLM 或视觉感知模块完成场景理解与定位，识别红杯子、托盘及周围障碍物，并将语言描述对应到图像区域和三维空间坐标。第四步进入规划与动作生成，划分接近、预抓取、闭合夹爪、抬升、移动、放置与撤离等阶段，由 VLA 或专用操作策略根据实时观测输出末端位姿增量或动作块。第五步交由安全校验与底层控制层，检查碰撞风险、关节限位与速度上限，再由底层控制器高频跟踪目标轨迹并处理接触力反馈。第六步持续进行闭环纠偏与完成判定，监控杯子是否打滑或托盘是否移位，确认放置稳定后结束任务，出现异常则触发重试或重规划。</p>
+<p>对照前述分层来看，VLM 主要承担第三步的场景理解与高层语义衔接，VLA 将第三步和第四步的部分映射整合为一个策略模型，世界模型则可在第四步与第五步之间提前推演动作后果。无论上层模型整合了多少模块，真机执行时第五步和第六步的物理约束、底层控制与闭环反馈都无法省略。</p>
+<h2 id="六-术语对照表">六、术语对照表<a hidden class="anchor" aria-hidden="true" href="#六-术语对照表">#</a></h2>
 <table>
 <thead>
 <tr>
 <th>术语</th>
-<th>中文</th>
+<th>中文名称</th>
 <th>典型输入</th>
 <th>典型输出</th>
-<th>一句话边界</th>
+<th>核心边界</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>LLM</td>
 <td>大语言模型</td>
-<td>文本 token</td>
-<td>文本 / 结构化 token</td>
-<td>纯语言序列建模，不直接接机器人传感器和动作空间</td>
+<td>文本词元</td>
+<td>文本或结构化词元</td>
+<td>纯语言序列建模，不直接接入机器人传感器与动作空间</td>
 </tr>
 <tr>
-<td>MLLM / LMM</td>
+<td>MLLM 与 LMM</td>
 <td>多模态大模型</td>
-<td>图文、视频、音频等</td>
-<td>文本或多模态输出</td>
-<td>文献中常混用，看输入输出定义比看缩写靠谱</td>
+<td>图文、视频与音频</td>
+<td>文本或多模态表征</td>
+<td>文献中常混用，实际定位以输入输出定义为准</td>
 </tr>
 <tr>
 <td>VLM</td>
 <td>视觉语言模型</td>
-<td>图像/视频 + 文本</td>
-<td>描述、类别、坐标、特征</td>
-<td>把视觉和语言对齐，本身不必输出机器人动作</td>
+<td>图像、视频与文本</td>
+<td>描述、类别、坐标与特征</td>
+<td>建立视觉与语言对齐，本身不必输出机器人动作</td>
 </tr>
 <tr>
 <td>VLA</td>
 <td>视觉语言动作模型</td>
-<td>视觉 + 语言 + 机器人状态</td>
-<td>动作 token / 连续动作 / 动作块</td>
+<td>视觉、语言与本体状态</td>
+<td>动作词元、连续动作或动作块</td>
 <td>输出对齐机器人动作空间，属于策略层</td>
 </tr>
 <tr>
 <td>Embodied AI</td>
 <td>具身智能</td>
-<td>感知 + 任务 + 本体状态</td>
+<td>感知、任务与本体状态</td>
 <td>持续闭环决策与行动</td>
-<td>强调“有身体 + 环境闭环”，不限定人形</td>
+<td>强调物理或虚拟载体与环境闭环交互，不限于人形</td>
 </tr>
 <tr>
 <td>World Model</td>
 <td>世界模型</td>
-<td>当前状态/观测 + 动作</td>
-<td>下一状态、奖励、终止预测</td>
-<td>学环境随动作如何演化，不等同于视频生成或策略</td>
+<td>当前状态观测与动作</td>
+<td>下一状态、奖励与终止预测</td>
+<td>建模环境随动作的演化规律，不等同于视频生成或策略</td>
 </tr>
 <tr>
 <td>Policy</td>
 <td>策略</td>
-<td>观测历史 + 目标</td>
+<td>观测历史与目标</td>
 <td>动作或动作分布</td>
-<td>决定当下这一步怎么动</td>
+<td>决定当前时刻如何执行动作</td>
 </tr>
 <tr>
 <td>Planning</td>
-<td>任务 / 运动规划</td>
-<td>目标、场景、障碍约束</td>
-<td>子步骤序列 / 无碰撞轨迹</td>
-<td>管“先做什么”和“怎么绕开障碍移动”</td>
+<td>任务与运动规划</td>
+<td>目标、场景与障碍约束</td>
+<td>子步骤序列或无碰撞轨迹</td>
+<td>分别解决任务顺序拆解与无碰撞路径求解</td>
 </tr>
 <tr>
 <td>Control</td>
 <td>底层控制</td>
-<td>目标轨迹 + 实时状态</td>
-<td>位置 / 速度 / 力矩指令</td>
-<td>高频闭环跟踪，守住精度与安全</td>
+<td>目标轨迹与实时状态</td>
+<td>位置、速度或力矩指令</td>
+<td>高频闭环跟踪，保障执行精度与硬件安全</td>
 </tr>
 <tr>
-<td>BC / RL</td>
-<td>行为克隆 / 强化学习</td>
-<td>专家轨迹 / 环境奖励反馈</td>
-<td>训练好的策略</td>
-<td>模仿学习怕分布偏移，RL 怕真机试错成本高</td>
+<td>BC 与 RL</td>
+<td>行为克隆与强化学习</td>
+<td>专家轨迹或环境奖励反馈</td>
+<td>训练得到的策略</td>
+<td>模仿学习易受分布偏移影响，强化学习在真机探索成本高</td>
 </tr>
 <tr>
 <td>Sim-to-Real</td>
 <td>仿真到现实迁移</td>
-<td>仿真策略 + 真机适配</td>
+<td>仿真策略与真机适配</td>
 <td>真机可用模型</td>
-<td>核心是缩小视觉与物理动力学差距</td>
+<td>缩小仿真与真实环境在视觉和动力学上的差距</td>
 </tr>
 </tbody></table>
-<p>理清这条链路后，以后再翻具身智能和导航相关的论文，基本可以很快把它们归位：这篇文章到底是在改语义理解（VLM）、改策略映射（VLA）、补环境预测（World Model），还是在解决仿真迁移与底层执行。先把位置摆对，再去抠网络结构和实验指标，思路会清楚很多。</p>
 <h2 id="参考资料">参考资料<a hidden class="anchor" aria-hidden="true" href="#参考资料">#</a></h2>
 <ol>
 <li>Vaswani, A. et al. 2017. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a>. NeurIPS 2017.</li>
