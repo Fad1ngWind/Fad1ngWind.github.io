@@ -1797,7 +1797,7 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
             <div ref={galleryScrimRef} className="footprint-photo-scrim" aria-hidden="true" />
             <article
               ref={galleryDialogRef}
-              className="footprint-photo-dialog flex w-[min(94vw,1120px)] flex-col overflow-hidden bg-white shadow-2xl"
+              className="footprint-photo-dialog flex w-[min(94vw,1120px)] flex-col overflow-hidden shadow-2xl"
               data-map-origin={galleryOrigin ? "" : undefined}
               style={{
                 height: "min(92dvh, 860px)",
@@ -1926,13 +1926,13 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                     )}
                   </>
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-slate-700 dark:text-slate-200">
+                  <div className="footprint-photo-empty flex h-full w-full flex-col items-center justify-center gap-3">
                     <Camera size={38} strokeWidth={1.8} />
                     <div className="text-center">
                       <div className="text-[15px] font-semibold">
                         {isChinese ? "照片待补充" : "Photo to be added"}
                       </div>
-                      <div className="mt-1 text-[12px] text-slate-500 dark:text-slate-400">
+                      <div className="footprint-photo-empty-sub mt-1 text-[12px]">
                         {isChinese
                           ? "之后可以替换成你拍的照片"
                           : "This can be replaced with your own photo later"}
@@ -1950,7 +1950,7 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                       setAutoPlay(false);
                       showPreviousPhoto();
                     }}
-                    className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-900 shadow-sm transition-colors hover:bg-white dark:bg-slate-900/80 dark:text-white dark:hover:bg-slate-900"
+                    className="footprint-photo-control-btn absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full shadow-sm transition-colors"
                   >
                     <ChevronLeft size={21} />
                   </button>
@@ -1962,7 +1962,7 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                       setAutoPlay(false);
                       showNextPhoto();
                     }}
-                    className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-900 shadow-sm transition-colors hover:bg-white dark:bg-slate-900/80 dark:text-white dark:hover:bg-slate-900"
+                    className="footprint-photo-control-btn absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full shadow-sm transition-colors"
                   >
                     <ChevronRight size={21} />
                   </button>
@@ -1971,7 +1971,7 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                     aria-label={autoPlay ? (isChinese ? "暂停轮播" : "Pause slideshow") : (isChinese ? "自动轮播" : "Play slideshow")}
                     title={autoPlay ? (isChinese ? "暂停" : "Pause") : (isChinese ? "自动播放" : "Play")}
                     onClick={() => setAutoPlay((current) => !current)}
-                    className="absolute bottom-[6.5rem] right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-slate-900 shadow-sm transition-all hover:bg-white dark:bg-slate-900/80 dark:text-white dark:hover:bg-slate-900 sm:bottom-14"
+                    className="footprint-photo-control-btn absolute bottom-[6.5rem] right-3 inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm transition-all sm:bottom-14"
                   >
                     {autoPlay ? <Pause size={17} /> : <Play size={17} />}
                   </button>
@@ -1981,25 +1981,25 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                 type="button"
                 aria-label={isChinese ? "关闭" : "Close"}
                 onClick={closeModal}
-                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-gray-700 shadow-sm transition-colors hover:bg-white dark:bg-slate-900/85 dark:text-slate-100"
+                className="footprint-photo-control-btn absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full shadow-sm transition-colors"
               >
                 <X size={17} />
               </button>
             </div>
-            <div className="w-full min-w-0 shrink-0 px-4 py-3">
+            <div className="footprint-photo-meta w-full min-w-0 shrink-0 px-4 py-3">
               <div className="flex items-baseline justify-between gap-3">
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
+                <h2 className="footprint-photo-title text-xl font-semibold">
                   {displayName(selectedPlace)}
                 </h2>
                 <span
-                  className="shrink-0 text-[13px] font-semibold"
+                  className="footprint-photo-country shrink-0 text-[13px] font-semibold"
                   style={{ color: countryStyles[selectedPlace.country].color }}
                 >
                   {displayCountry(selectedPlace)}
                 </span>
               </div>
               {currentPhoto && (
-                <div className="mt-1 flex items-center justify-between gap-3 text-[13px] text-slate-500 dark:text-slate-400">
+                <div className="footprint-photo-caption mt-1 flex items-center justify-between gap-3 text-[13px]">
                   <span>{isChinese ? currentPhoto.zhCaption : currentPhoto.caption}</span>
                   {hasMultiplePhotos && (
                     <span className="shrink-0 font-medium">
@@ -2008,7 +2008,7 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                   )}
                 </div>
               )}
-              <p className="mt-2 text-[14px] leading-relaxed text-gray-700 dark:text-gray-300">
+              <p className="footprint-photo-note mt-2 text-[14px] leading-relaxed">
                 {displayNote(selectedPlace)}
               </p>
             </div>

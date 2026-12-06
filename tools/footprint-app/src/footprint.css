@@ -431,7 +431,46 @@
   }
 }
 
-.footprint-photo-dialog { border-radius: var(--readme-radius); }
+.footprint-photo-dialog {
+  border-radius: var(--readme-radius);
+  background: var(--readme-paper, #ffffff);
+  color: var(--readme-text, #172434);
+  border: 1px solid var(--readme-line, #d0dae6);
+}
+
+.footprint-photo-meta {
+  background: var(--readme-paper, #ffffff);
+  border-top: 1px solid var(--readme-line, #e2e8f0);
+}
+
+.footprint-photo-title {
+  color: var(--readme-text, #172434);
+}
+
+.footprint-photo-caption {
+  color: var(--readme-muted, #526489);
+}
+
+.footprint-photo-note {
+  color: #334155;
+}
+
+.footprint-photo-empty {
+  color: #cbd5e1;
+}
+
+.footprint-photo-empty-sub {
+  color: #94a3b8;
+}
+
+.footprint-photo-control-btn {
+  background: rgb(255 255 255 / 0.88);
+  color: #0f172a;
+}
+
+.footprint-photo-control-btn:hover {
+  background: #ffffff;
+}
 
 .footprint-photo-overlay { --footprint-photo-duration: 600ms; }
 
@@ -528,4 +567,41 @@
 
 [data-theme="dark"] .footprint-place-tooltip .maplibregl-popup-tip {
   border-top-color: rgb(24 30 44 / 0.96);
+}
+
+[data-theme="dark"] .footprint-photo-dialog {
+  background: #141b2a;
+  color: #f1f5f9;
+  border-color: #26324a;
+}
+
+[data-theme="dark"] .footprint-photo-meta {
+  background: #141b2a;
+  border-top-color: #243047;
+}
+
+[data-theme="dark"] .footprint-photo-title {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .footprint-photo-country {
+  filter: brightness(1.38) saturate(0.95);
+}
+
+[data-theme="dark"] .footprint-photo-caption {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .footprint-photo-note {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .footprint-photo-control-btn {
+  background: rgb(15 23 42 / 0.82);
+  color: #f1f5f9;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+[data-theme="dark"] .footprint-photo-control-btn:hover {
+  background: rgb(15 23 42 / 0.96);
 }
