@@ -3855,5 +3855,183 @@
         "zhCaption": "谏早公园池面上的眼镜桥。"
       }
     ]
+  },
+  {
+    "id": "cn-poi-5a-116",
+    "name": "鲁迅故里·沈园景区",
+    "zhName": "鲁迅故里·沈园景区",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 29.9989987,
+    "lng": 120.5910617,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-poi-5a-112",
+    "name": "南湖旅游区",
+    "zhName": "南湖旅游区",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 30.5,
+    "lng": 120.66,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-poi-5a-122",
+    "name": "台州府城",
+    "zhName": "台州府城",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 28.8524499,
+    "lng": 121.1237898,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-poi-5a-110",
+    "name": "天一阁·月湖景区",
+    "zhName": "天一阁·月湖景区",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 29.8748679,
+    "lng": 121.5487811,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-poi-5a-111",
+    "name": "桐乡乌镇古镇旅游区",
+    "zhName": "桐乡乌镇古镇旅游区",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 30.7491787,
+    "lng": 120.4983732,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-poi-5a-103",
+    "name": "西湖",
+    "zhName": "西湖",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 30.22893,
+    "lng": 120.12792,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-poi-5a-113",
+    "name": "西塘古镇旅游景区",
+    "zhName": "西塘古镇旅游景区",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 30.9506704,
+    "lng": 120.8988827,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-poi-5a-104",
+    "name": "西溪湿地旅游区",
+    "zhName": "西溪湿地旅游区",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 30.2728904,
+    "lng": 120.0715283,
+    "note": "",
+    "zhNote": "",
+    "photos": []
+  },
+  {
+    "id": "cn-331000",
+    "name": "台州市",
+    "zhName": "台州市",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "浙江省",
+      "zhLabel": "浙江省"
+    },
+    "lat": 28.66433,
+    "lng": 121.42418,
+    "note": "",
+    "zhNote": "",
+    "photos": [
+      {
+        "src": "/footprint/photos/cn-331000/001.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-331000/002.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-331000/003.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-331000/004.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-331000/004.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   }
 ]
