@@ -1932,11 +1932,6 @@ const Footprint = ({ places }: { places: FootprintPlace[] }) => {
                       <div className="text-[15px] font-semibold">
                         {isChinese ? "照片待补充" : "Photo to be added"}
                       </div>
-                      <div className="footprint-photo-empty-sub mt-1 text-[12px]">
-                        {isChinese
-                          ? "之后可以替换成你拍的照片"
-                          : "This can be replaced with your own photo later"}
-                      </div>
                     </div>
                   </div>
                 )}
