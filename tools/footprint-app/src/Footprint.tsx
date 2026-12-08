@@ -183,9 +183,9 @@ type FootprintPlacesGeoJson = FeatureCollection<
   FootprintPlaceFeatureProperties
 >;
 
-const initialCenter: MapCenter = [155, 31];
+const initialCenter: MapCenter = [105, 35];
 const initialZoom = 0.7;
-const compactInitialCenter: MapCenter = [6, 28];
+const compactInitialCenter: MapCenter = [105, 35];
 const compactInitialZoom = 0.65;
 const footprintPlacesSourceId = "footprint-places";
 const footprintPlacesLayerId = "footprint-place-dots";
