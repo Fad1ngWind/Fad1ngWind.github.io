@@ -9,5 +9,8 @@
   "dependencies": {
     "katex": "0.16.11",
     "marked": "17.0.5"
+  },
+  "devDependencies": {
+    "mermaid": "^12.4.1"
   }
 }

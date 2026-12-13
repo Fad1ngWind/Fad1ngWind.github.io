@@ -342,6 +342,29 @@ body.blog-readme {
 }
 
 .blog-readme .post-content .math-block { max-width: 100%; }
+.blog-readme .post-content .mermaid-block {
+  margin: 1.25rem 0;
+  padding: 1rem .95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  overflow-x: auto;
+}
+.blog-readme .post-content .mermaid-render {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.blog-readme .post-content .mermaid-render svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.blog-readme .post-content .mermaid-loading {
+  margin: 0;
+  color: var(--secondary);
+  font: 500 .88rem/1.5 var(--font-mono);
+}
 .blog-readme .post-footer { margin: .8rem 0 0; border-top: 1px solid var(--border); padding-top: .75rem; }
 .blog-readme .post-tags a { padding: .18rem .65rem; font-size: .93rem; line-height: 1.55; }
 .blog-readme .paginav { font-size: 1.1rem; line-height: 1.55; }

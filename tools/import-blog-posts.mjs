@@ -16,6 +16,11 @@ const CONTENT_ROOT = path.resolve(
   process.env.BLOG_CONTENT_ROOT || path.resolve(SITE_ROOT, "..", "content", "posts"),
 );
 const KATEX_DIST_ROOT = path.dirname(require.resolve("katex"));
+const MERMAID_MIN_PATH = path.join(
+  path.dirname(require.resolve("mermaid/package.json")),
+  "dist",
+  "mermaid.min.js",
+);
 const SITE_URL = "https://www.zhr8997.cn";
 const AUTHOR = "ZHR";
 
@@ -529,6 +534,7 @@ function pageLayout({
   bodyClass = "",
   active = "",
   extraHead = "",
+  extraScripts = "",
   articleData = null,
 }) {
   const fullTitle = browserTitle || (title === "Zhanghr" ? title : `${title} | Zhanghr`);
@@ -594,7 +600,7 @@ ${jsonLdBlock}\
   ${siteHeader(active)}
   <main class="main">${main}</main>
   <footer class="footer"><span>&copy; 2026 <a href="/">FadingWind</a></span> · <a href="https://github.com/Fad1ngWind" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href="mailto:zhanghr@zjut.edu.cn">Email ↗</a></footer>
-  ${sharedScripts()}
+${extraScripts ? `  ${extraScripts}\n` : ""}  ${sharedScripts()}
 </body>
 </html>
 `;
@@ -611,6 +617,95 @@ function listEntry(post) {
     <footer class="entry-footer">${postMeta(post)}</footer>
     <a class="entry-link" aria-label="阅读 ${escapeHtml(post.title)}" href="${escapeHtml(postUrl(post))}"></a>
   </article>`;
+}
+
+function transformMermaidBlocks(html) {
+  let hasMermaid = false;
+  const transformed = html.replace(
+    /<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g,
+    (_, code) => {
+      hasMermaid = true;
+      return `<div class="mermaid-block"><pre class="mermaid-source" hidden>${code.trim()}</pre><div class="mermaid-render" role="img" aria-label="Mermaid flowchart"><p class="mermaid-loading">Loading diagram...</p></div></div>`;
+    },
+  );
+  return { html: transformed, hasMermaid };
+}
+
+function mermaidScripts() {
+  return `<script src="/assets/vendor/mermaid/mermaid.min.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!window.mermaid) return;
+      const blocks = [...document.querySelectorAll(".mermaid-block")];
+      if (!blocks.length) return;
+      let renderSeq = 0;
+      let currentTheme = "";
+
+      const buildConfig = (isDark) => ({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: "base",
+        themeVariables: isDark
+          ? {
+              darkMode: true,
+              background: "#181e2c",
+              primaryColor: "#212b3c",
+              primaryTextColor: "#e7edf8",
+              primaryBorderColor: "#53688f",
+              lineColor: "#8ea6cc",
+              secondaryColor: "#1b2435",
+              tertiaryColor: "#121824",
+              fontFamily: "var(--readme-font, system-ui, sans-serif)",
+            }
+          : {
+              darkMode: false,
+              background: "#ffffff",
+              primaryColor: "#f5f8fc",
+              primaryTextColor: "#1f2d3d",
+              primaryBorderColor: "#93aad0",
+              lineColor: "#5b7290",
+              secondaryColor: "#edf1f6",
+              tertiaryColor: "#f8fafc",
+              fontFamily: "var(--readme-font, system-ui, sans-serif)",
+            },
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: true,
+          curve: "basis",
+        },
+      });
+
+      const renderAll = async () => {
+        const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+        if (theme === currentTheme) return;
+        currentTheme = theme;
+        window.mermaid.initialize(buildConfig(theme === "dark"));
+        for (const block of blocks) {
+          const sourceEl = block.querySelector(".mermaid-source");
+          const targetEl = block.querySelector(".mermaid-render");
+          if (!sourceEl || !targetEl) continue;
+          const source = sourceEl.textContent || "";
+          try {
+            renderSeq += 1;
+            const { svg } = await window.mermaid.render("mermaid-svg-" + renderSeq, source);
+            targetEl.innerHTML = svg;
+          } catch (error) {
+            sourceEl.hidden = false;
+            targetEl.hidden = true;
+            console.error("Mermaid render failed:", error);
+          }
+        }
+      };
+
+      void renderAll();
+      new MutationObserver(() => {
+        void renderAll();
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+    });
+  </script>`;
 }
 
 function articlePage(post, previous, next) {
@@ -649,6 +744,7 @@ function articlePage(post, previous, next) {
     main,
     extraHead:
       '<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">\n  <link rel="stylesheet" href="/assets/homepage/blog-import.css">',
+    extraScripts: post.hasMermaid ? mermaidScripts() : "",
     articleData: { isoDate },
   });
 }
@@ -770,6 +866,12 @@ async function write(relativePath, content) {
   await fs.writeFile(target, content, "utf8");
 }
 
+async function copyMermaidAssets() {
+  const destination = path.join(SITE_ROOT, "assets", "vendor", "mermaid");
+  await fs.mkdir(destination, { recursive: true });
+  await fs.copyFile(MERMAID_MIN_PATH, path.join(destination, "mermaid.min.js"));
+}
+
 async function copyKatexAssets() {
   const destination = path.join(SITE_ROOT, "assets", "vendor", "katex");
   await fs.mkdir(destination, { recursive: true });
@@ -856,6 +958,8 @@ async function importPosts() {
         '<blockquote class="article-terms">\n<p><strong class="article-callout-title">',
       )
       .replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
+    const mermaidResult = transformMermaidBlocks(html);
+    html = mermaidResult.html;
     const withAnchors = addHeadingAnchors(html);
     const plainText = stripTags(markdown);
     const summarySource = data.description || plainText;
@@ -869,9 +973,14 @@ async function importPosts() {
       summary,
       readingTime: readingTime(plainText),
       searchContent: plainText,
+      hasMermaid: mermaidResult.hasMermaid,
       html: withAnchors.html,
       headings: withAnchors.headings,
     });
+  }
+
+  if (generated.some((post) => post.hasMermaid)) {
+    await copyMermaidAssets();
   }
 
   const allPosts = [...generated, ...existingPosts].sort((a, b) =>
