@@ -31,7 +31,26 @@
     "lng": 116.417246,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/cn-poi-5a-2/001.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-2/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-2/002.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-2/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-2/003.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-2/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "cn-poi-5a-3",
@@ -65,7 +84,32 @@
     "lng": 116.45,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/cn-poi-5a-4/001.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-4/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-4/002.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-4/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-4/003.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-4/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-4/004.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-4/004.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "cn-120000",
@@ -212,7 +256,20 @@
     "lng": 116.40341,
     "note": "",
     "zhNote": "",
-    "photos": []
+    "photos": [
+      {
+        "src": "/footprint/photos/cn-poi-5a-1/001.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-1/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-poi-5a-1/002.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-poi-5a-1/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
   },
   {
     "id": "cn-320700",
@@ -4054,6 +4111,48 @@
       {
         "src": "/footprint/photos/cn-331000/008.jpg",
         "previewSrc": "/footprint/photos/previews/cn-331000/008.jpg",
+        "caption": "",
+        "zhCaption": ""
+      }
+    ]
+  },
+  {
+    "id": "cn-110000",
+    "name": "北京市",
+    "zhName": "北京市",
+    "country": "China",
+    "zhCountry": "中国",
+    "continent": "Asia",
+    "region": {
+      "label": "北京市",
+      "zhLabel": "北京市"
+    },
+    "lat": 39.90359,
+    "lng": 116.39904,
+    "note": "",
+    "zhNote": "",
+    "photos": [
+      {
+        "src": "/footprint/photos/cn-110000/001.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-110000/001.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-110000/002.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-110000/002.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-110000/003.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-110000/003.jpg",
+        "caption": "",
+        "zhCaption": ""
+      },
+      {
+        "src": "/footprint/photos/cn-110000/004.jpg",
+        "previewSrc": "/footprint/photos/previews/cn-110000/004.jpg",
         "caption": "",
         "zhCaption": ""
       }
